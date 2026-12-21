@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilan de mon téléphone</title>
+<meta name="claude:search" content="Parcours web en français pour vérifier, sans rien modifier, si un téléphone iPhone ou Android est partagé ou surveillé : partages de position, appareils connectés, renvois d'appels, traceurs et accès au téléphone. Chaque étape indique où regarder, ce qu'une modification pourrait révéler et ses limites, puis un bilan neutre et des numéros d'aide. Ressemble à un assistant pas à pas sobre avec un bouton Quitter.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1320);--ink:light-dark(#1d1622,#f3eef6);--soft:light-dark(#5b5063,#bfb3c8);
+--plum:light-dark(#3d2150,#2a1838);--plum-ink:#f7f1fb;--pale:light-dark(#f4eff7,#241a2c);--line:light-dark(#e2d8e8,#3a2d44);
+--coral:light-dark(#c8432b,#ff8a70);--ok:light-dark(#2f6b4f,#8fd3ae);--warn:light-dark(#8a5a00,#ffc96b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+header{background:var(--plum);color:var(--plum-ink);position:sticky;top:0;z-index:5}
+.bar{max-width:1240px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px)}
+.bar b{font-size:19px;flex:1}
+#quit{background:var(--coral);color:#fff;border-radius:10px;min-height:44px;padding:0 20px;font-weight:700;display:inline-flex;align-items:center;text-decoration:none}
+.note{background:var(--pale);border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+.note p{max-width:1240px;margin:auto;padding:8px max(4vw,16px)}
+main{max-width:1240px;margin:auto;padding:clamp(20px,4vw,48px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}nav ol{display:flex;overflow-x:auto;gap:6px}nav li{flex:none}}
+nav ol{list-style:none;margin:0;padding:0}
+nav button{width:100%;text-align:left;background:none;border:0;border-left:4px solid var(--line);color:var(--soft);padding:10px 14px;min-height:44px;display:flex;gap:10px;align-items:center}
+nav button[aria-current]{border-color:var(--coral);color:var(--ink);font-weight:700;background:var(--pale)}
+nav i{font-style:normal;width:12px;height:12px;border-radius:50%;background:var(--line);flex:none}
+nav i.ok{background:var(--ok)}nav i.warn{background:var(--coral)}nav i.skip{background:var(--warn)}
+h1{font-size:clamp(30px,4.5vw,46px);line-height:1.05;margin:0 0 14px}
+h2{font-size:21px;margin:28px 0 8px}
+.lead{font-size:19px;max-width:62ch;margin:0 0 20px}
+.os{display:inline-flex;border:2px solid var(--plum);border-radius:12px;overflow:hidden;margin:4px 0 8px}
+.os button{background:none;border:0;min-height:44px;padding:0 18px;color:var(--ink)}
+.os button[aria-pressed=true]{background:var(--plum);color:var(--plum-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.box{background:var(--pale);border-radius:14px;padding:18px 20px}
+.box h3{margin:0 0 8px;font-size:17px}
+.box ul{margin:0;padding-left:20px}.box li+li{margin-top:6px}
+.risk{background:var(--plum);color:var(--plum-ink)}
+.risk h3{color:#ffb8a8}
+.path{font-weight:700}
+.src{font-size:14px;color:var(--soft);margin-top:18px}
+.tag{font-size:13px;border:1px solid currentColor;border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap}
+fieldset{border:0;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+legend{font-weight:700;margin-bottom:10px;width:100%}
+fieldset label{position:relative}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--line);border-radius:12px}
+fieldset input:checked+span{border-color:var(--plum);background:var(--plum);color:var(--plum-ink)}
+.nav2{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{min-height:48px;padding:0 22px;border-radius:12px;border:2px solid var(--plum);background:none;color:var(--ink);font-weight:700}
+.btn.main{background:var(--plum);color:var(--plum-ink)}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.rules li{background:var(--pale);border-radius:14px;padding:14px 18px 14px 58px;position:relative}
+.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;font-weight:700}
+.sum{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.sum li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;background:var(--pale)}
+.sum em{font-style:normal;font-weight:700}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:12px}
+.help div{border:2px solid var(--plum);border-radius:14px;padding:14px 16px}
+.help b{font-size:28px;display:block;line-height:1.1}
+footer{background:var(--plum);color:var(--plum-ink);font-size:14px}
+footer div{max-width:1240px;margin:auto;padding:28px max(4vw,16px)}
+footer ol{padding-left:20px;margin:8px 0 0}footer li{margin:4px 0}
+#closed{display:none;min-height:70vh;place-items:center;text-align:center;padding:40px 16px}
+body.gone header,body.gone .note,body.gone main,body.gone footer{display:none}
+body.gone #closed{display:grid}
+@media(prefers-reduced-motion:no-preference){#view{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header><div class="bar"><b>Bilan de mon téléphone</b><a id="quit" href="https://meteofrance.com/" target="_top" rel="noreferrer noopener">Quitter</a></div></header>
+<div class="note"><p>Rien n'est enregistré ni envoyé : cette page ne fait aucune connexion et fermer l'onglet efface vos réponses. <b>Quitter</b> (ou deux fois la touche Échap) ouvre la météo. L'historique du navigateur garde l'adresse de la page : utilisez si possible la navigation privée ou un appareil auquel l'autre personne n'a pas accès.</p></div>
+<main>
+<nav aria-label="Étapes"><ol id="steps"></ol></nav>
+<section id="view" aria-live="polite"></section>
+</main>
+<footer><div><b>Sources</b> (consultées entre novembre et décembre 2026)<ol id="srcs"></ol></div></footer>
+<div id="closed"><div><h1>Météo</h1><p><a href="https://meteofrance.com/" rel="noreferrer">meteofrance.com</a></p></div></div>
+
+<script>
+{
+const S={
+apple:["Apple, Contrôle de sécurité","https://support.apple.com/fr-afri/guide/personal-safety/-ips2aad835e1/web"],
+loc:["Apple, Localiser et partage de position","https://support.apple.com/fr-afri/guide/personal-safety/ips05ede4573/1.0/web"],
+list1:["Apple, Liste de vérification 1","https://support.apple.com/fr-afri/guide/personal-safety/checklist-1-limit-device-and-account-access-ipsb8deced49/web"],
+fwd:["Apple, Vérifier les renvois","https://support.apple.com/fr-afri/guide/personal-safety/review-forwarding-settings-ips07e9f4def/web"],
+tag:["Apple, Détecter les traqueurs indésirables","https://support.apple.com/fr-afri/guide/personal-safety/ips139b15fd9/1.0/web"],
+face:["Apple, Sécuriser un appareil doté de Face ID","https://support.apple.com/fr-afri/guide/personal-safety/ips037f76104/1.0/web"],
+maps:["Google Maps, Partage de position","https://support.google.com/maps/answer/15437054"],
+gdev:["Google, Appareils connectés au compte","https://support.google.com/accounts/answer/3067630?hl=fr"],
+gphoto:["Google Photos, Partage partenaire","https://support.google.com/photos/answer/7378858?hl=en"],
+gtag:["Google, Détecter les traceurs inconnus","https://support.google.com/android/answer/13658562?hl=en"],
+signal:["Signal, Dissocier des appareils","https://support.signal.org/hc/articles/360007321111"],
+wa:["Selectra, 24/08/2026 (article rédigé avec assistance d'IA, source faible)","https://selectra.info/telecom/actualites/marche/whatsapp-appareils-connectes-verifier-qui-lit-vos-messages"],
+code:["Clubic, A. Boero, 26/11/2024","https://www.clubic.com/actualite-545021-ces-3-codes-caches-revelent-en-2-minutes-si-vos-appels-et-messages-sont-detournes-et-espionnes.html"],
+cha:["Centre Hubertine Auclert et DDFE 93, Protéger sa vie privée sur son mobile","https://centre-hubertine-auclert.fr/sites/default/files/medias/egalitheque/documents/guide-proteger-sa-vie-privee-sur-son-mobile-compressed.pdf"],
+css:["Coalition Against Stalkerware, Ressources","https://stopstalkerware.org/resources/"],
+sp:["Service-public.fr, Violences conjugales (vérifié le 01/12/2026)","https://www.service-public.gouv.fr/particuliers/vosdroits/F12544"],
+tchat:["FNSF, lancement du tchat 3919, 02/02/2026","https://solidaritefemmes.org/wp-content/uploads/2026/02/CP-lancement-tchat-3919-1.pdf"],
+list2:["Apple, Liste de vérification 2 : position","https://support.apple.com/fr-afri/guide/personal-safety/ips3dbc70436/web"],
+hub:["Google, Localiser ses proches avec Find Hub","https://support.google.com/android/answer/15992026?hl=en"],
+wablog:["WhatsApp, Partagez votre position en direct, 17/10/2017","https://blog.whatsapp.com/share-your-live-location?lang=fr"],
+mdm:["Apple, Profils de configuration","https://support.apple.com/fr-afri/guide/personal-safety/ips327569a75/1.0/web/1.0"],
+mirror:["Apple, Recopie de l'iPhone","https://support.apple.com/fr-afri/guide/personal-safety/ips70daa1bcf/1.0/web/1.0"],
+iphoto:["Apple, Réglages de partage de Photos","https://support.apple.com/fr-afri/guide/personal-safety/ips129f51353/1.0/web/1.0"],
+tg:["Privacy International, Telegram : bonnes pratiques (non datée)","https://privacyinternational.org/guide-step/3954/telegram-good-practices"],
+sam:["Samsung, Paramètres d'appel Galaxy, mis à jour le 22/06/2026","https://www.samsung.com/be_fr/support/mobile-devices/comment-gerer-les-parametres-d-appel-sur-mon-smartphone-android/"],
+pix:["Bell Canada, Transfert d'appel sur téléphone Google (non datée)","https://support.bell.ca/mobility/smartphones_and_mobile_internet/google-smartphone.how_to_use_call_forwarding"],
+perm:["Google, Modifier les autorisations des applis","https://support.google.com/android/answer/9431959?hl=fr"],
+touch:["Apple, Gérer les empreintes Touch ID","https://support.apple.com/fr-afri/guide/personal-safety/ipseededc3a8/1.0/web/1.0"]
+};
+const nv='<span class="tag">non vérifié</span>';
+const keys=Object.keys(S);
+const n=k=>keys.indexOf(k)+1;
+const ref=(...k)=>'<p class="src">Sources : '+k.map(x=>'<a href="'+S[x][1]+'">['+n(x)+'] '+S[x][0]+'</a>').join(' · ')+'</p>';
+
+const steps=[
+{t:"Partages de position",
+ios:{where:['<span class="path">Réglages › Confidentialité et sécurité › Contrôle de sécurité › Gérer les partages et les accès</span> (iOS 16 ou plus) : les personnes et les apps qui voient votre position.','App <span class="path">Localiser › Personnes</span> : chaque nom affiché voit votre position. Dans <span class="path">Localiser › Appareils</span>, repérez un appareil inconnu.','Plans : un trajet en cours peut partager votre heure d\'arrivée (carte du trajet › « Partage avec »).','<span class="path">Réglages › Confidentialité et sécurité › Service de localisation</span> : les apps autorisées à utiliser votre position.','Ne touchez pas à « Réinitialisation d\'urgence » : elle coupe tout d\'un coup.'],src:['apple','loc','list2']},
+and:{where:['<span class="path">Google Maps › photo de profil › Partage de position</span> : chaque personne affichée voit votre position.','App <span class="path">Find Hub</span> (Localiser) : filtre « Vous partagez avec » pour voir à qui votre position est visible.'],src:['maps','hub']},
+both:['WhatsApp : une « position en direct » s\'arrête à tout moment depuis la discussion, ou à la fin de la durée choisie. Ouvrez les discussions récentes pour en repérer une encore active. Je n\'ai pas trouvé de source officielle à jour sur une liste centrale des partages actifs.','Snapchat (Snap Map) et Telegram : '+nv+'.'],bsrc:['wablog'],
+risk:['Sur iPhone, Apple indique que l\'autre personne <b>peut remarquer l\'arrêt</b> du partage, et qu\'elle peut recevoir une notification sur les anciens systèmes.','Google ne dit pas si la personne est prévenue : partez du principe qu\'elle peut le voir.'],
+lim:['Ne montre que les partages prévus par le système et les applis. Un logiciel espion n\'apparaît pas ici.']},
+{t:"Appareils et comptes connectés",
+ios:{where:['<span class="path">Réglages › votre nom › Appareils</span> : un appareil inconnu peut accéder à vos données.','<span class="path">Réglages › Général › VPN et gestion de l\'appareil</span> : si aucun profil n\'apparaît, aucun profil de gestion n\'est installé. Supprimer un profil efface aussi ses réglages et apps.','La <b>recopie de l\'iPhone</b> permet de voir et piloter l\'iPhone depuis un Mac : vérifiez qu\'aucun Mac inconnu n\'est autorisé (voir la fiche Apple).','Albums et photos partagés : voir la fiche Apple sur les réglages de partage de Photos.'],src:['list1','mdm','mirror','iphoto']},
+and:{where:['Depuis un navigateur : <span class="path">myaccount.google.com › Sécurité et connexion › Vos appareils › Gérer tous les appareils</span>.','Google Photos : <span class="path">photo de profil › Paramètres Photos › Partage › Partage partenaire</span>.'],src:['gdev','gphoto']},
+both:['Signal : <span class="path">avatar › Appareils associés</span> sur Android ; <span class="path">avatar › Réglages › Appareils associés</span> sur iPhone.','Telegram : <span class="path">Paramètres › Appareils</span> liste les sessions ouvertes.','WhatsApp : <span class="path">Paramètres › Appareils connectés</span>. <span class="tag">source faible</span>'],bsrc:['signal','tg','wa'],
+risk:['Déconnecter un appareil, une session ou un partenaire lui retire l\'accès : il s\'en apercevra à sa prochaine tentative, même sans notification.','Google ne dit pas si l\'appareil déconnecté est prévenu.'],
+lim:['Notez le nom de l\'appareil et la date. Une photo prise avec un autre appareil vaut mieux qu\'une capture d\'écran, qui part dans la galerie, souvent synchronisée.']},
+{t:"Renvois d'appels et de SMS",
+ios:{where:['<span class="path">Réglages › Apps › Téléphone › Renvoi d\'appel</span> : si le bouton est vert, le numéro de destination s\'affiche. Si l\'option manque, elle dépend de l\'opérateur.','<span class="path">Réglages › Apps › Messages › Transfert de SMS</span> : les appareils Apple qui reçoivent vos SMS.'],src:['fwd']},
+and:{where:['Samsung Galaxy : <span class="path">Téléphone › ⋮ › Paramètres › Services supplémentaires › Transfert d\'appel › Appels vocaux</span>.','Téléphone Google (Pixel) : <span class="path">Téléphone › menu › Paramètres › Comptes d\'appel › votre opérateur › Transfert d\'appel</span> (source canadienne, libellés français à confirmer).','Autres marques : '+nv+'.'],src:['sam','pix']},
+both:['Composez <b>*#21#</b> puis appel : le réseau affiche les renvois actifs, sur tous les téléphones.'],bsrc:['code'],
+risk:['Couper un renvoi : l\'autre personne ne reçoit plus vos appels et peut le remarquer.'],
+lim:['Nous ne proposons pas <b>*#62#</b> : chez SFR et La Poste Mobile, il affiche souvent par défaut le numéro de la messagerie, ce qui ressemble à tort à un numéro inconnu.','*#21# ne détecte ni écoute ni logiciel espion.']},
+{t:"Traceurs cachés",
+ios:{where:['Alertes automatiques : iOS 14.5 ou plus pour les AirTag, iOS 17.5 ou plus pour les traceurs d\'autres marques.','Conditions : Bluetooth et Service de localisation activés, notifications « Suivi » autorisées, mode Avion coupé.','Alertes passées : <span class="path">Localiser › Objets › Objets détectés avec vous</span>.'],src:['tag']},
+and:{where:['Analyse manuelle : <span class="path">Paramètres › Sécurité et urgence › Alertes de traceurs inconnus › Analyser</span> (une dizaine de secondes).','Les alertes automatiques exigent la Localisation activée (Android 6 ou plus).'],src:['gtag']},
+both:['Un objet trouvé : approchez le haut de l\'iPhone ou un téléphone NFC pour afficher son numéro de série.'],bsrc:['tag'],
+risk:['Déplacer, éteindre ou jeter un traceur : sa position cesse de bouger avec vous, ce que son propriétaire peut constater. Faites-le en lieu sûr, au moment choisi.'],
+lim:['La liste Bluetooth des appareils appairés ne sert à rien ici : un traceur ne s\'y appaire pas.','Sur Android, l\'alerte peut tarder (il faut se déplacer avec l\'objet) et disparaît après 48 h.']},
+{t:"Accès au téléphone",
+ios:{where:['<span class="path">Contrôle de sécurité</span> : les autorisations des apps (micro, caméra, position).','Apps que vous ne reconnaissez pas, y compris dans les dossiers.','Empreintes Touch ID : vérifiez qu\'aucune ne vous est inconnue (voir la fiche Apple).','Face ID : Apple ne permet pas de <b>voir</b> si un second visage est enregistré.'],src:['apple','list1','touch','face']},
+and:{where:['<span class="path">Paramètres › Sécurité et confidentialité › Confidentialité › Gestionnaire d\'autorisations</span>, puis Position, Appareil photo ou Micro (chemin des Pixel, Android 11 ou plus ; il peut différer selon la marque).','Applis inconnues, y compris celles de « contrôle parental » ou de « sauvegarde ».','Empreintes enregistrées : '+nv+'.'],src:['perm','cha']},
+both:[],bsrc:[],
+risk:['Réinitialiser Face ID ou changer le code se remarque si l\'autre personne déverrouillait le téléphone.','Selon le Centre Hubertine Auclert, certains logiciels espions <b>préviennent leur auteur</b> si le téléphone ou le numéro change : mieux vaut changer les deux en même temps, accompagnée.'],
+lim:['Ce parcours ne peut pas détecter un logiciel espion. Des outils existent pour cela, utilisés par des professionnelles : demandez au 3919 ou à une association.'],srcx:['cha']}
+];
+
+const st={i:-1,os:"ios",a:{}};
+const lbl={ok:"Rien constaté",warn:"Quelque chose m'inquiète",skip:"Pas pu vérifier"};
+const $=id=>document.getElementById(id);
+const list=x=>'<ul>'+x.map(l=>'<li>'+l+'</li>').join('')+'</ul>';
+const osSw=()=>'<div class="os" role="group" aria-label="Type de téléphone">'+[["ios","iPhone"],["and","Android"]].map(([k,v])=>'<button type="button" data-os="'+k+'" aria-pressed="'+(st.os===k)+'">'+v+'</button>').join('')+'</div>';
+
+function nav(){
+ const items=[["Avant de commencer",-1],...steps.map((s,i)=>[s.t,i]),["Mon bilan",5]];
+ $("steps").innerHTML=items.map(([t,i])=>'<li><button type="button" data-go="'+i+'"'+(st.i===i?' aria-current="step"':'')+'><i class="'+(st.a[i]||'')+'"></i>'+t+'</button></li>').join('');
+}
+function intro(){
+ return '<h1>Savoir, sans rien changer</h1><p class="lead">En dix minutes, regardez qui peut voir votre position, vos messages ou vos appels. Vous ne modifiez rien : vous notez. Vous déciderez ensuite, au moment choisi et de préférence accompagnée, de ce qu\'il faut couper.</p>'
+ +'<ol class="rules"><li><b>Ne désactivez rien</b> si cela peut vous mettre en danger. Chaque étape vous dit ce qu\'une modification pourrait révéler.</li><li><b>Ne changez pas vos habitudes</b> d\'un coup : un téléphone soudain verrouillé ou une position qui disparaît peuvent alerter.</li><li><b>Un bilan sans alerte ne prouve rien.</b> Ce parcours ne détecte pas les logiciels espions.</li><li><b>Utilisez un autre appareil</b> pour lire ce parcours si vous pensez que votre téléphone est surveillé : la personne pourrait voir vos recherches.</li></ol>'
+ +ref('css','cha')+'<h2>Quel téléphone vérifiez-vous ?</h2>'+osSw()
+ +'<div class="nav2"><button class="btn main" type="button" data-go="0">Commencer</button></div>';
+}
+function step(i){
+ const s=steps[i],p=s[st.os];
+ return '<div style="color:var(--soft)">Étape '+(i+1)+' sur 5 · '+osSw()+'</div><h1>'+s.t+'</h1>'
+ +'<div class="grid"><div class="box"><h3>Où regarder</h3>'+list(p.where)+'</div>'
+ +'<div class="box risk"><h3>Si vous modifiez, l\'autre peut le remarquer</h3>'+list(s.risk)+'</div></div>'
+ +(s.both.length?'<div class="box" style="margin-top:16px"><h3>Messageries et codes, sur tous les téléphones</h3>'+list(s.both)+'</div>':'')
+ +'<div class="box" style="margin-top:16px"><h3>Limites de cette vérification</h3>'+list(s.lim)+'</div>'
+ +'<fieldset><legend>Ce que vous avez constaté</legend>'+Object.entries(lbl).map(([k,v])=>'<label><input type="radio" name="r'+i+'" id="r'+i+k+'" value="'+k+'"'+(st.a[i]===k?' checked':'')+'><span>'+v+'</span></label>').join('')+'</fieldset>'
+ +ref(...new Set([...p.src,...s.bsrc,...(s.srcx||[])]))
+ +'<div class="nav2"><button class="btn" type="button" data-go="'+(i-1)+'">Précédent</button><button class="btn main" type="button" data-go="'+(i+1)+'">'+(i<4?'Étape suivante':'Voir mon bilan')+'</button></div>';
+}
+function bilan(){
+ const w=steps.filter((s,i)=>st.a[i]==="warn").length;
+ return '<h1>Mon bilan</h1><p class="lead">'+(w?w+' point'+(w>1?'s':'')+' à examiner avec une personne de confiance.':'Rien constaté dans ce que vous avez regardé. Cela ne garantit pas que le téléphone n\'est pas surveillé.')+'</p>'
+ +'<ul class="sum">'+steps.map((s,i)=>'<li>'+s.t+'<em>'+(lbl[st.a[i]]||'Non renseigné')+'</em></li>').join('')+'</ul>'
+ +'<h2>Prochaines étapes prudentes</h2><div class="grid"><div class="box"><h3>Avant de couper un accès</h3><ul><li>Gardez une trace : nom de l\'appareil ou du compte, date, photo prise avec un autre appareil.</li><li>Choisissez le moment, et si possible faites-le accompagnée.</li><li>Créez d\'abord une nouvelle adresse e-mail depuis un appareil sûr.</li></ul></div>'
+ +'<div class="box risk"><h3>Rappels</h3><ul><li>Ce bilan n\'est conservé nulle part. Notez-le sur papier si besoin.</li><li>Un appel au 3919 ne figure pas sur la facture, mais il peut rester dans le journal d\'appels du téléphone.</li></ul></div></div>'
+ +'<h2>Être écoutée, être secourue</h2><div class="help"><div><b>3919</b>Violences Femmes Info. Gratuit, anonyme, 24 h/24, absent des factures. Pas un service d\'urgence.</div><div><b>Tchat</b>Sur solidaritefemmes.org, du lundi au vendredi, de 13 h à 20 h.</div><div><b>114</b>Par SMS, gratuit, 24 h/24, quand vous ne pouvez pas parler (l\'auteur est dans la pièce).</div><div><b>17 ou 112</b>En cas de danger immédiat.</div></div>'
+ +ref('sp','tchat')
+ +'<div class="nav2"><button class="btn" type="button" data-go="4">Précédent</button><button class="btn main" type="button" id="wipe">Effacer ce bilan</button></div>';
+}
+function show(){
+ $("view").innerHTML=st.i<0?intro():st.i>4?bilan():step(st.i);
+ $("view").style.animation="none";$("view").offsetHeight;$("view").style.animation="";
+ nav();
+}
+$("srcs").innerHTML=keys.map(k=>'<li><a href="'+S[k][1]+'">'+S[k][0]+'</a></li>').join('');
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]"),o=e.target.closest("[data-os]");
+ if(g){st.i=+g.dataset.go;show();scrollTo({top:0})}
+ else if(o){st.os=o.dataset.os;show()}
+ else if(e.target.id==="wipe"){st.a={};st.i=-1;show();scrollTo({top:0})}
+ else if(e.target.closest("#quit")){st.a={};st.i=-1;$("view").innerHTML="";$("steps").innerHTML="";document.body.classList.add("gone");document.title="Météo";
+  if(window.top===window){e.preventDefault();location.replace($("quit").href)}}
+});
+document.addEventListener("change",e=>{const m=e.target.name?.match(/^r(\d)$/);if(m){st.a[m[1]]=e.target.value;nav()}});
+let esc=0;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(++esc>1)$("quit").click();setTimeout(()=>esc=0,800)}});
+if(/Android/i.test(navigator.userAgent))st.os="and";
+show();
+}
+</script>
+</body>
+</html>
