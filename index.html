@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bilan de mon téléphone</title>
 <meta name="claude:search" content="Parcours web en français pour vérifier, sans rien modifier, si un téléphone iPhone ou Android est partagé ou surveillé : partages de position, appareils connectés, renvois d'appels, traceurs et accès au téléphone. Chaque étape indique où regarder, ce qu'une modification pourrait révéler et ses limites, puis un bilan neutre et des numéros d'aide. Ressemble à un assistant pas à pas sobre avec un bouton Quitter.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-eCZu3en91Nwr5lUOKZ2jWsWuVpgA/tngb0NRLNoIjv4='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <style>
@@ -83,7 +83,7 @@ body.gone #closed{display:grid}
 <section id="view" aria-live="polite"></section>
 </main>
 <footer><div><b>Sources</b> (consultées entre novembre et décembre 2026)<ol id="srcs"></ol></div></footer>
-<div id="closed"><div><h1>Météo</h1><p><a href="https://meteofrance.com/" rel="noreferrer">meteofrance.com</a></p></div></div>
+<div id="closed"><div><h1>Météo</h1><p><a href="https://meteofrance.com/" rel="noreferrer" target="_top">meteofrance.com</a></p></div></div>
 
 <script>
 {
@@ -120,7 +120,7 @@ touch:["Apple, Gérer les empreintes Touch ID","https://support.apple.com/fr-afr
 const nv='<span class="tag">non vérifié</span>';
 const keys=Object.keys(S);
 const n=k=>keys.indexOf(k)+1;
-const ref=(...k)=>'<p class="src">Sources : '+k.map(x=>'<a href="'+S[x][1]+'">['+n(x)+'] '+S[x][0]+'</a>').join(' · ')+'</p>';
+const ref=(...k)=>'<p class="src">Sources : '+k.map(x=>'<a rel="noreferrer" href="'+S[x][1]+'">['+n(x)+'] '+S[x][0]+'</a>').join(' · ')+'</p>';
 
 const steps=[
 {t:"Partages de position",
@@ -197,7 +197,7 @@ function show(){
  $("view").style.animation="none";$("view").offsetHeight;$("view").style.animation="";
  nav();
 }
-$("srcs").innerHTML=keys.map(k=>'<li><a href="'+S[k][1]+'">'+S[k][0]+'</a></li>').join('');
+$("srcs").innerHTML=keys.map(k=>'<li><a rel="noreferrer" href="'+S[k][1]+'">'+S[k][0]+'</a></li>').join('');
 document.addEventListener("click",e=>{
  const g=e.target.closest("[data-go]"),o=e.target.closest("[data-os]");
  if(g){st.i=+g.dataset.go;show();scrollTo({top:0})}
