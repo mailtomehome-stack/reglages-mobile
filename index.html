@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bilan de mon téléphone</title>
-<meta name="claude:search" content="Parcours web en français pour vérifier, sans rien modifier, si un téléphone iPhone ou Android est partagé ou surveillé : partages de position, appareils connectés, renvois d'appels, traceurs et accès au téléphone. Chaque étape indique où regarder, ce qu'une modification pourrait révéler et ses limites, puis un bilan neutre et des numéros d'aide. Ressemble à un assistant pas à pas sobre avec un bouton Quitter.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-eCZu3en91Nwr5lUOKZ2jWsWuVpgA/tngb0NRLNoIjv4='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="claude:search" content="Guide web en français, pour débutantes, pour vérifier soi-même, sans rien modifier, si un téléphone iPhone ou Android est partagé ou surveillé : partages de position, appareils connectés, renvois d'appels, traceurs et accès au téléphone. Chaque étape indique où regarder, ce qu'une modification pourrait révéler et ses limites, puis un bilan neutre et des numéros d'aide. Ressemble à un assistant pas à pas sobre avec un bouton Quitter.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-O2GL/UE4ifww0xHe0H0Xyas4oe40NEkF/h7PQgc+yd4='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <style>
@@ -73,6 +73,21 @@ footer ol{padding-left:20px;margin:8px 0 0}footer li{margin:4px 0}
 body.gone header,body.gone .note,body.gone main,body.gone footer{display:none}
 body.gone #closed{display:grid}
 @media(prefers-reduced-motion:no-preference){#view{animation:f .25s ease}@keyframes f{from{opacity:0;transform:translateY(6px)}}}
+.chk{border:2px solid var(--line);border-radius:16px;padding:18px 20px;margin-top:18px}
+.chk h2{margin:0 0 4px}
+.why{color:var(--soft);margin:0 0 10px}
+.do{margin:0 0 12px;padding-left:24px}.do li{margin:6px 0}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.trio div{border-radius:12px;padding:12px 14px;font-size:16px}
+.trio b{display:block;margin-bottom:4px}
+.g{background:light-dark(#e8f3ec,#1d2e25)}.r{background:light-dark(#fbe9e5,#3a201b)}.m{background:var(--pale)}
+.rk{margin-top:10px;font-size:16px;border-left:4px solid var(--coral);padding-left:12px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:0 0 22px;padding:0;list-style:none}
+.how li{background:var(--plum);color:var(--plum-ink);border-radius:14px;padding:16px 18px}
+.how b{display:block;font-size:19px;margin-bottom:4px}
+.brand{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.brand button{min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:none;color:var(--ink)}
+.brand button[aria-pressed=true]{border-color:var(--plum);background:var(--plum);color:var(--plum-ink)}
 </style>
 </head>
 <body>
@@ -91,125 +106,225 @@ const S={
 apple:["Apple, Contrôle de sécurité","https://support.apple.com/fr-afri/guide/personal-safety/-ips2aad835e1/web"],
 loc:["Apple, Localiser et partage de position","https://support.apple.com/fr-afri/guide/personal-safety/ips05ede4573/1.0/web"],
 list1:["Apple, Liste de vérification 1","https://support.apple.com/fr-afri/guide/personal-safety/checklist-1-limit-device-and-account-access-ipsb8deced49/web"],
+list2:["Apple, Liste de vérification 2 : position","https://support.apple.com/fr-afri/guide/personal-safety/ips3dbc70436/web"],
+mdm:["Apple, Profils de configuration","https://support.apple.com/fr-afri/guide/personal-safety/ips327569a75/1.0/web/1.0"],
 fwd:["Apple, Vérifier les renvois","https://support.apple.com/fr-afri/guide/personal-safety/review-forwarding-settings-ips07e9f4def/web"],
 tag:["Apple, Détecter les traqueurs indésirables","https://support.apple.com/fr-afri/guide/personal-safety/ips139b15fd9/1.0/web"],
+touch:["Apple, Gérer les empreintes Touch ID","https://support.apple.com/fr-afri/guide/personal-safety/ipseededc3a8/1.0/web/1.0"],
 face:["Apple, Sécuriser un appareil doté de Face ID","https://support.apple.com/fr-afri/guide/personal-safety/ips037f76104/1.0/web"],
 maps:["Google Maps, Partage de position","https://support.google.com/maps/answer/15437054"],
+hub:["Google, Localiser ses proches avec Find Hub","https://support.google.com/android/answer/15992026?hl=en"],
 gdev:["Google, Appareils connectés au compte","https://support.google.com/accounts/answer/3067630?hl=fr"],
 gphoto:["Google Photos, Partage partenaire","https://support.google.com/photos/answer/7378858?hl=en"],
 gtag:["Google, Détecter les traceurs inconnus","https://support.google.com/android/answer/13658562?hl=en"],
-signal:["Signal, Dissocier des appareils","https://support.signal.org/hc/articles/360007321111"],
-wa:["Selectra, 24/08/2026 (article rédigé avec assistance d'IA, source faible)","https://selectra.info/telecom/actualites/marche/whatsapp-appareils-connectes-verifier-qui-lit-vos-messages"],
+perm:["Google, Modifier les autorisations des applis","https://support.google.com/android/answer/9431959?hl=fr"],
+sam:["Samsung, Paramètres d'appel Galaxy, mis à jour le 22/06/2026","https://www.samsung.com/be_fr/support/mobile-devices/comment-gerer-les-parametres-d-appel-sur-mon-smartphone-android/"],
+pix:["Bell Canada, Transfert d'appel sur téléphone Google (non datée)","https://support.bell.ca/mobility/smartphones_and_mobile_internet/google-smartphone.how_to_use_call_forwarding"],
 code:["Clubic, A. Boero, 26/11/2024","https://www.clubic.com/actualite-545021-ces-3-codes-caches-revelent-en-2-minutes-si-vos-appels-et-messages-sont-detournes-et-espionnes.html"],
+signal:["Signal, Dissocier des appareils","https://support.signal.org/hc/articles/360007321111"],
+tg:["Privacy International, Telegram : bonnes pratiques (non datée)","https://privacyinternational.org/guide-step/3954/telegram-good-practices"],
+wa:["Selectra, 24/08/2026 (article rédigé avec assistance d'IA, source faible)","https://selectra.info/telecom/actualites/marche/whatsapp-appareils-connectes-verifier-qui-lit-vos-messages"],
+wablog:["WhatsApp, Partagez votre position en direct, 17/10/2017","https://blog.whatsapp.com/share-your-live-location?lang=fr"],
 cha:["Centre Hubertine Auclert et DDFE 93, Protéger sa vie privée sur son mobile","https://centre-hubertine-auclert.fr/sites/default/files/medias/egalitheque/documents/guide-proteger-sa-vie-privee-sur-son-mobile-compressed.pdf"],
 css:["Coalition Against Stalkerware, Ressources","https://stopstalkerware.org/resources/"],
 sp:["Service-public.fr, Violences conjugales (vérifié le 01/12/2026)","https://www.service-public.gouv.fr/particuliers/vosdroits/F12544"],
-tchat:["FNSF, lancement du tchat 3919, 02/02/2026","https://solidaritefemmes.org/wp-content/uploads/2026/02/CP-lancement-tchat-3919-1.pdf"],
-list2:["Apple, Liste de vérification 2 : position","https://support.apple.com/fr-afri/guide/personal-safety/ips3dbc70436/web"],
-hub:["Google, Localiser ses proches avec Find Hub","https://support.google.com/android/answer/15992026?hl=en"],
-wablog:["WhatsApp, Partagez votre position en direct, 17/10/2017","https://blog.whatsapp.com/share-your-live-location?lang=fr"],
-mdm:["Apple, Profils de configuration","https://support.apple.com/fr-afri/guide/personal-safety/ips327569a75/1.0/web/1.0"],
-mirror:["Apple, Recopie de l'iPhone","https://support.apple.com/fr-afri/guide/personal-safety/ips70daa1bcf/1.0/web/1.0"],
-iphoto:["Apple, Réglages de partage de Photos","https://support.apple.com/fr-afri/guide/personal-safety/ips129f51353/1.0/web/1.0"],
-tg:["Privacy International, Telegram : bonnes pratiques (non datée)","https://privacyinternational.org/guide-step/3954/telegram-good-practices"],
-sam:["Samsung, Paramètres d'appel Galaxy, mis à jour le 22/06/2026","https://www.samsung.com/be_fr/support/mobile-devices/comment-gerer-les-parametres-d-appel-sur-mon-smartphone-android/"],
-pix:["Bell Canada, Transfert d'appel sur téléphone Google (non datée)","https://support.bell.ca/mobility/smartphones_and_mobile_internet/google-smartphone.how_to_use_call_forwarding"],
-perm:["Google, Modifier les autorisations des applis","https://support.google.com/android/answer/9431959?hl=fr"],
-touch:["Apple, Gérer les empreintes Touch ID","https://support.apple.com/fr-afri/guide/personal-safety/ipseededc3a8/1.0/web/1.0"]
+tchat:["FNSF, lancement du tchat 3919, 02/02/2026","https://solidaritefemmes.org/wp-content/uploads/2026/02/CP-lancement-tchat-3919-1.pdf"]
 };
-const nv='<span class="tag">non vérifié</span>';
-const keys=Object.keys(S);
-const n=k=>keys.indexOf(k)+1;
-const ref=(...k)=>'<p class="src">Sources : '+k.map(x=>'<a rel="noreferrer" href="'+S[x][1]+'">['+n(x)+'] '+S[x][0]+'</a>').join(' · ')+'</p>';
+const keys=Object.keys(S),num=k=>keys.indexOf(k)+1;
+const ref=k=>'<p class="src">Sources : '+k.map(x=>'<a rel="noreferrer" href="'+S[x][1]+'">['+num(x)+'] '+S[x][0]+'</a>').join(' · ')+'</p>';
+const NV='<span class="tag">non vérifié</span>';
+const P=t=>'<b>'+t+'</b>';
 
-const steps=[
-{t:"Partages de position",
-ios:{where:['<span class="path">Réglages › Confidentialité et sécurité › Contrôle de sécurité › Gérer les partages et les accès</span> (iOS 16 ou plus) : les personnes et les apps qui voient votre position.','App <span class="path">Localiser › Personnes</span> : chaque nom affiché voit votre position. Dans <span class="path">Localiser › Appareils</span>, repérez un appareil inconnu.','Plans : un trajet en cours peut partager votre heure d\'arrivée (carte du trajet › « Partage avec »).','<span class="path">Réglages › Confidentialité et sécurité › Service de localisation</span> : les apps autorisées à utiliser votre position.','Ne touchez pas à « Réinitialisation d\'urgence » : elle coupe tout d\'un coup.'],src:['apple','loc','list2']},
-and:{where:['<span class="path">Google Maps › photo de profil › Partage de position</span> : chaque personne affichée voit votre position.','App <span class="path">Find Hub</span> (Localiser) : filtre « Vous partagez avec » pour voir à qui votre position est visible.'],src:['maps','hub']},
-both:['WhatsApp : une « position en direct » s\'arrête à tout moment depuis la discussion, ou à la fin de la durée choisie. Ouvrez les discussions récentes pour en repérer une encore active. Je n\'ai pas trouvé de source officielle à jour sur une liste centrale des partages actifs.','Snapchat (Snap Map) et Telegram : '+nv+'.'],bsrc:['wablog'],
-risk:['Sur iPhone, Apple indique que l\'autre personne <b>peut remarquer l\'arrêt</b> du partage, et qu\'elle peut recevoir une notification sur les anciens systèmes.','Google ne dit pas si la personne est prévenue : partez du principe qu\'elle peut le voir.'],
-lim:['Ne montre que les partages prévus par le système et les applis. Un logiciel espion n\'apparaît pas ici.']},
-{t:"Appareils et comptes connectés",
-ios:{where:['<span class="path">Réglages › votre nom › Appareils</span> : un appareil inconnu peut accéder à vos données.','<span class="path">Réglages › Général › VPN et gestion de l\'appareil</span> : si aucun profil n\'apparaît, aucun profil de gestion n\'est installé. Supprimer un profil efface aussi ses réglages et apps.','La <b>recopie de l\'iPhone</b> permet de voir et piloter l\'iPhone depuis un Mac : vérifiez qu\'aucun Mac inconnu n\'est autorisé (voir la fiche Apple).','Albums et photos partagés : voir la fiche Apple sur les réglages de partage de Photos.'],src:['list1','mdm','mirror','iphoto']},
-and:{where:['Depuis un navigateur : <span class="path">myaccount.google.com › Sécurité et connexion › Vos appareils › Gérer tous les appareils</span>.','Google Photos : <span class="path">photo de profil › Paramètres Photos › Partage › Partage partenaire</span>.'],src:['gdev','gphoto']},
-both:['Signal : <span class="path">avatar › Appareils associés</span> sur Android ; <span class="path">avatar › Réglages › Appareils associés</span> sur iPhone.','Telegram : <span class="path">Paramètres › Appareils</span> liste les sessions ouvertes.','WhatsApp : <span class="path">Paramètres › Appareils connectés</span>. <span class="tag">source faible</span>'],bsrc:['signal','tg','wa'],
-risk:['Déconnecter un appareil, une session ou un partenaire lui retire l\'accès : il s\'en apercevra à sa prochaine tentative, même sans notification.','Google ne dit pas si l\'appareil déconnecté est prévenu.'],
-lim:['Notez le nom de l\'appareil et la date. Une photo prise avec un autre appareil vaut mieux qu\'une capture d\'écran, qui part dans la galerie, souvent synchronisée.']},
-{t:"Renvois d'appels et de SMS",
-ios:{where:['<span class="path">Réglages › Apps › Téléphone › Renvoi d\'appel</span> : si le bouton est vert, le numéro de destination s\'affiche. Si l\'option manque, elle dépend de l\'opérateur.','<span class="path">Réglages › Apps › Messages › Transfert de SMS</span> : les appareils Apple qui reçoivent vos SMS.'],src:['fwd']},
-and:{where:['Samsung Galaxy : <span class="path">Téléphone › ⋮ › Paramètres › Services supplémentaires › Transfert d\'appel › Appels vocaux</span>.','Téléphone Google (Pixel) : <span class="path">Téléphone › menu › Paramètres › Comptes d\'appel › votre opérateur › Transfert d\'appel</span> (source canadienne, libellés français à confirmer).','Autres marques : '+nv+'.'],src:['sam','pix']},
-both:['Composez <b>*#21#</b> puis appel : le réseau affiche les renvois actifs, sur tous les téléphones.'],bsrc:['code'],
-risk:['Couper un renvoi : l\'autre personne ne reçoit plus vos appels et peut le remarquer.'],
-lim:['Nous ne proposons pas <b>*#62#</b> : chez SFR et La Poste Mobile, il affiche souvent par défaut le numéro de la messagerie, ce qui ressemble à tort à un numéro inconnu.','*#21# ne détecte ni écoute ni logiciel espion.']},
-{t:"Traceurs cachés",
-ios:{where:['Alertes automatiques : iOS 14.5 ou plus pour les AirTag, iOS 17.5 ou plus pour les traceurs d\'autres marques.','Conditions : Bluetooth et Service de localisation activés, notifications « Suivi » autorisées, mode Avion coupé.','Alertes passées : <span class="path">Localiser › Objets › Objets détectés avec vous</span>.'],src:['tag']},
-and:{where:['Analyse manuelle : <span class="path">Paramètres › Sécurité et urgence › Alertes de traceurs inconnus › Analyser</span> (une dizaine de secondes).','Les alertes automatiques exigent la Localisation activée (Android 6 ou plus).'],src:['gtag']},
-both:['Un objet trouvé : approchez le haut de l\'iPhone ou un téléphone NFC pour afficher son numéro de série.'],bsrc:['tag'],
-risk:['Déplacer, éteindre ou jeter un traceur : sa position cesse de bouger avec vous, ce que son propriétaire peut constater. Faites-le en lieu sûr, au moment choisi.'],
-lim:['La liste Bluetooth des appareils appairés ne sert à rien ici : un traceur ne s\'y appaire pas.','Sur Android, l\'alerte peut tarder (il faut se déplacer avec l\'objet) et disparaît après 48 h.']},
-{t:"Accès au téléphone",
-ios:{where:['<span class="path">Contrôle de sécurité</span> : les autorisations des apps (micro, caméra, position).','Apps que vous ne reconnaissez pas, y compris dans les dossiers.','Empreintes Touch ID : vérifiez qu\'aucune ne vous est inconnue (voir la fiche Apple).','Face ID : Apple ne permet pas de <b>voir</b> si un second visage est enregistré.'],src:['apple','list1','touch','face']},
-and:{where:['<span class="path">Paramètres › Sécurité et confidentialité › Confidentialité › Gestionnaire d\'autorisations</span>, puis Position, Appareil photo ou Micro (chemin des Pixel, Android 11 ou plus ; il peut différer selon la marque).','Applis inconnues, y compris celles de « contrôle parental » ou de « sauvegarde ».','Empreintes enregistrées : '+nv+'.'],src:['perm','cha']},
-both:[],bsrc:[],
-risk:['Réinitialiser Face ID ou changer le code se remarque si l\'autre personne déverrouillait le téléphone.','Selon le Centre Hubertine Auclert, certains logiciels espions <b>préviennent leur auteur</b> si le téléphone ou le numéro change : mieux vaut changer les deux en même temps, accompagnée.'],
-lim:['Ce parcours ne peut pas détecter un logiciel espion. Des outils existent pour cela, utilisés par des professionnelles : demandez au 3919 ou à une association.'],srcx:['cha']}
-];
+/* Vérifications partagées par les deux systèmes */
+const C21={id:"c21",t:"Le code *#21# (tous les téléphones)",why:"Le réseau de votre opérateur vous dit si vos appels partent vers un autre numéro.",
+ do:["Ouvrez l'app "+P("Téléphone")+", puis le "+P("clavier")+" où l'on tape un numéro.","Tapez "+P("*#21#")+" puis appuyez sur la touche d'appel.","Un message s'affiche après quelques secondes. Lisez-le, puis fermez-le."],
+ ok:"Tout est indiqué comme « désactivé » ou « non transféré ».",bad:"Un numéro de téléphone apparaît à côté d'un type d'appel.",
+ miss:"Rien ne s'affiche ou un message d'erreur apparaît : notez « Je n'ai pas trouvé ». N'essayez pas *#62# : chez SFR et La Poste Mobile, il affiche souvent le numéro de la messagerie, ce qui fait croire à tort à un renvoi.",
+ risk:"Ce code ne détecte ni écoute ni logiciel espion. Ne tapez pas ##002# (qui efface les renvois) sans y avoir réfléchi : l'autre personne ne recevrait plus vos appels.",src:["code"]};
+const WA={id:"wa",t:"WhatsApp",why:"Deux choses à regarder : une position partagée en direct, et des ordinateurs ou tablettes qui lisent vos messages.",
+ do:["Ouvrez "+P("WhatsApp")+" et parcourez vos discussions récentes. Une « position en direct » apparaît comme une petite carte dans la conversation. Si elle est encore active, vous pouvez l'arrêter depuis la discussion.","Ouvrez ensuite les "+P("Paramètres")+" de WhatsApp (sur Android : les trois petits points en haut à droite), puis "+P("Appareils connectés")+".","Regardez la liste : chaque ligne est un appareil qui peut lire vos messages."],
+ ok:"Aucune position en direct active, et seuls vos propres appareils dans la liste (ou aucun).",bad:"Une position en direct que vous n'avez pas voulue, ou un appareil connecté que vous ne reconnaissez pas.",
+ miss:"Vous n'avez pas WhatsApp : passez. Je n'ai pas trouvé de source officielle à jour qui liste en un seul endroit toutes les positions en direct.",
+ risk:"Si vous déconnectez un appareil, la personne perd l'accès et peut s'en apercevoir à sa prochaine tentative.",src:["wablog","wa"]};
+const SIG={id:"sig",t:"Signal et Telegram",why:"Ces messageries peuvent aussi être ouvertes sur un ordinateur.",
+ do:["Signal : touchez votre "+P("photo ou avatar")+", puis "+P("Appareils associés")+" (sur iPhone : avatar, puis Réglages, puis Appareils associés).","Telegram : ouvrez "+P("Paramètres")+", puis "+P("Appareils")+". Vous voyez les sessions ouvertes.","Snapchat (Snap Map) : "+NV+"."],
+ ok:"Seuls vos propres appareils apparaissent.",bad:"Un appareil ou une session que vous ne reconnaissez pas.",miss:"Vous n'utilisez pas ces applis : passez.",
+ risk:"Fermer une session se remarque à la prochaine tentative de la personne.",src:["signal","tg"]};
 
-const st={i:-1,os:"ios",a:{}};
-const lbl={ok:"Rien constaté",warn:"Quelque chose m'inquiète",skip:"Pas pu vérifier"};
+const T={
+ios:[
+{t:"Qui voit ma position",checks:[
+ {id:"i1",t:"Le Contrôle de sécurité d'Apple",why:"Apple a prévu un écran qui montre avec qui vous partagez vos informations.",
+  do:["Ouvrez l'app "+P("Réglages")+" (l'icône grise en forme d'engrenages).","Touchez "+P("Confidentialité et sécurité")+".","Faites défiler tout en bas et touchez "+P("Contrôle de sécurité")+".","Choisissez "+P("Gérer les partages et les accès")+". Ne touchez pas « Réinitialisation d'urgence » : elle coupe tout d'un coup.","Lisez la liste des personnes, puis touchez "+P("Quitter")+" en haut à droite, sans rien changer."],
+  ok:"Seules des personnes que vous avez choisies, ou personne.",bad:"Un nom que vous ne connaissez pas, ou quelqu'un que vous n'avez pas choisi.",
+  miss:"« Contrôle de sécurité » n'apparaît pas : il faut iOS 16 ou plus et être connectée à votre compte Apple. Passez à la vérification suivante.",
+  risk:"Arrêter un partage peut être remarqué par l'autre personne (sur les anciens systèmes, elle peut même recevoir une notification).",src:["apple","loc"]},
+ {id:"i2",t:"L'app Localiser",why:"C'est l'app d'Apple qui montre votre position à vos proches.",
+  do:["Ouvrez l'app "+P("Localiser")+".","En bas de l'écran, touchez "+P("Personnes")+" : chaque nom affiché peut voir où vous êtes.","Touchez ensuite "+P("Appareils")+" : ce sont les appareils reliés à votre compte."],
+  ok:"Personne, ou seulement des proches choisis ; des appareils qui sont les vôtres.",bad:"Un nom ou un appareil inconnu.",
+  miss:"L'app Localiser a été supprimée : allez dans Réglages, Confidentialité et sécurité, Service de localisation.",src:["loc"]},
+ {id:"i3",t:"Les apps qui utilisent votre position",why:"Une app inconnue peut avoir accès à votre position.",
+  do:["Ouvrez "+P("Réglages")+", puis "+P("Confidentialité et sécurité")+".","Touchez "+P("Service de localisation")+".","Parcourez la liste des apps."],
+  ok:"Des apps que vous connaissez (plans, météo, etc.).",bad:"Une app que vous ne reconnaissez pas.",miss:"",src:["list2"]}
+]},
+{t:"Qui est connecté à mes comptes",checks:[
+ {id:"i4",t:"Les appareils de votre compte Apple",why:"Un appareil connecté à votre compte peut accéder à vos photos, messages ou notes.",
+  do:["Ouvrez "+P("Réglages")+".","Touchez "+P("votre nom")+", tout en haut.","Faites défiler : la liste des appareils (iPhone, iPad, Mac…) apparaît en bas."],
+  ok:"Uniquement vos appareils.",bad:"Un appareil que vous ne possédez pas.",miss:"",
+  risk:"Retirer un appareil se remarque : notez son nom et la date, et attendez d'être en sécurité.",src:["list1"]},
+ {id:"i5",t:"Les profils de gestion",why:"Un profil installé peut donner le contrôle du téléphone à une autre personne.",
+  do:["Ouvrez "+P("Réglages")+", puis "+P("Général")+".","Touchez "+P("VPN et gestion de l'appareil")+"."],
+  ok:"Aucun profil, ou celui de votre travail ou de votre école.",bad:"Un profil que vous ne connaissez pas.",
+  miss:"Si aucun profil n'apparaît, aucun n'est installé : c'est rassurant.",risk:"Supprimer un profil efface aussi ses réglages et ses apps.",src:["mdm"]},
+ WA,SIG]},
+{t:"Où vont mes appels et SMS",checks:[
+ {id:"i6",t:"Le renvoi d'appel",why:"Vos appels peuvent être envoyés vers un autre numéro.",
+  do:["Ouvrez "+P("Réglages")+", puis "+P("Apps")+".","Touchez "+P("Téléphone")+", puis "+P("Renvoi d'appel")+"."],
+  ok:"Le bouton est gris (désactivé).",bad:"Le bouton est vert et un numéro inconnu s'affiche.",
+  miss:"« Renvoi d'appel » n'apparaît pas : cela dépend de l'opérateur. Utilisez le code *#21# ci-dessous.",
+  risk:"Couper un renvoi : la personne ne reçoit plus vos appels et peut le remarquer.",src:["fwd"]},
+ {id:"i7",t:"Le transfert de SMS",why:"Vos SMS peuvent arriver aussi sur un autre appareil Apple.",
+  do:["Ouvrez "+P("Réglages")+", puis "+P("Apps")+", puis "+P("Messages")+".","Touchez "+P("Transfert de SMS")+" : la liste des appareils qui reçoivent vos SMS s'affiche."],
+  ok:"Aucun appareil, ou seulement les vôtres.",bad:"Un appareil que vous ne possédez pas.",miss:"La ligne n'apparaît pas : notez « Je n'ai pas trouvé ». "+NV,src:["fwd"]},
+ C21]},
+{t:"Un traceur caché sur moi",checks:[
+ {id:"i8",t:"Les alertes de traceurs",why:"L'iPhone prévient s'il détecte un AirTag ou un autre traceur qui se déplace avec vous.",
+  do:["Ouvrez l'app "+P("Localiser")+", puis "+P("Objets")+".","Cherchez "+P("Objets détectés avec vous")+" : ce sont les alertes passées.","Pour que les alertes marchent : Bluetooth et Service de localisation allumés, mode Avion coupé, et dans Réglages, Notifications, « Notifications de suivi » autorisées."],
+  ok:"Aucun objet détecté.",bad:"Un objet apparaît, ou vous avez reçu une alerte « objet détecté ».",
+  miss:"Il faut iOS 14.5 ou plus (17.5 ou plus pour les traceurs d'autres marques).",
+  risk:"Ne coupez pas le Bluetooth : il sert aux alertes. Déplacer ou jeter un traceur peut se remarquer, car sa position cesse de vous suivre. Faites-le en lieu sûr, au moment choisi.",src:["tag"]}
+]},
+{t:"Qui peut entrer dans mon téléphone",checks:[
+ {id:"i9",t:"Les empreintes et Face ID",why:"Une empreinte ou un visage en plus permet d'ouvrir votre téléphone.",
+  do:["Si votre iPhone a un bouton rond en bas de l'écran : ouvrez "+P("Réglages")+", puis "+P("Touch ID et code")+". Les empreintes enregistrées y sont listées.","Si votre iPhone n'a pas de bouton (Face ID) : Apple ne permet pas de voir si un second visage est enregistré."],
+  ok:"Autant d'empreintes que vous en avez enregistré vous-même.",bad:"Une empreinte de plus que celles que vous avez ajoutées.",
+  miss:"Face ID : pas vérifiable. Seule la réinitialisation l'efface.",
+  risk:"Réinitialiser Face ID ou changer le code se remarque si l'autre personne ouvrait le téléphone.",src:["touch","face"]},
+ {id:"i10",t:"Les apps inconnues et leurs autorisations",why:"Une app installée à votre insu peut écouter ou suivre.",
+  do:["Ouvrez "+P("Réglages")+", puis "+P("Apps")+" : c'est la liste complète.","Dans le Contrôle de sécurité (étape 1), la partie sur les apps montre celles qui ont accès au micro, à la caméra ou à la position."],
+  ok:"Toutes les apps vous disent quelque chose.",bad:"Une app inconnue, ou une app qui a accès au micro sans raison.",miss:"",
+  risk:"Selon le Centre Hubertine Auclert, certains logiciels espions préviennent leur auteur si le téléphone change. Ne supprimez rien seule.",src:["apple","list1","cha"]}
+]}
+],
+and:[
+{t:"Qui voit ma position",checks:[
+ {id:"a1",t:"Google Maps",why:"Google Maps permet de montrer sa position à des proches.",
+  do:["Ouvrez "+P("Google Maps")+".","Touchez "+P("votre photo ou votre initiale")+".","Touchez "+P("Partage de position")+" : chaque personne affichée voit où vous êtes."],
+  ok:"Personne, ou seulement des proches choisis.",bad:"Une personne que vous n'avez pas choisie.",
+  miss:"Google Maps n'est pas sur votre téléphone : passez.",
+  risk:"Google ne dit pas si la personne est prévenue de l'arrêt : partez du principe qu'elle peut le voir.",src:["maps"]},
+ {id:"a2",t:"L'app Find Hub (Localiser)",why:"Sur certains téléphones, cette app de Google partage aussi votre position.",
+  do:["Ouvrez l'app "+P("Find Hub")+".","Utilisez le filtre "+P("Vous partagez avec")+" pour voir à qui votre position est visible."],
+  ok:"Personne, ou seulement des proches choisis.",bad:"Une personne que vous n'avez pas choisie.",
+  miss:"Vous ne trouvez pas Find Hub : ce n'est pas grave, elle n'est pas présente sur tous les téléphones. Cochez « Je n'ai pas trouvé » et passez.",src:["hub"]},
+ {id:"a3",t:"Les applis qui utilisent votre position",why:"Une appli inconnue peut suivre vos déplacements.",
+  do:["Ouvrez "+P("Paramètres")+".","Touchez "+P("Sécurité et confidentialité")+", puis "+P("Confidentialité")+", puis "+P("Gestionnaire d'autorisations")+".","Touchez "+P("Position")+" et lisez la liste."],
+  ok:"Des applis que vous connaissez.",bad:"Une appli inconnue.",
+  miss:"Ce chemin est celui des téléphones Google Pixel. Sur une autre marque, les noms peuvent différer : cherchez « autorisations » dans la loupe des Paramètres. "+NV,src:["perm"]}
+]},
+{t:"Qui est connecté à mes comptes",checks:[
+ {id:"a4",t:"Les appareils de votre compte Google",why:"Un appareil connecté à votre compte Google peut voir vos mails, photos et contacts.",
+  do:["Dans un navigateur, allez sur "+P("myaccount.google.com")+".","Touchez "+P("Sécurité et connexion")+".","Dans "+P("Vos appareils")+", touchez "+P("Gérer tous les appareils")+"."],
+  ok:"Uniquement vos appareils.",bad:"Un appareil que vous ne possédez pas.",miss:"",
+  risk:"Google ne dit pas si un appareil déconnecté est prévenu. Notez son nom et la date avant toute action.",src:["gdev"]},
+ {id:"a5",t:"Google Photos",why:"Le « partage partenaire » envoie vos photos à une autre personne.",
+  do:["Ouvrez "+P("Google Photos")+" et touchez "+P("votre photo")+".","Touchez "+P("Paramètres Photos")+", puis "+P("Partage")+", puis "+P("Partage partenaire")+"."],
+  ok:"Aucun partenaire.",bad:"Un partenaire que vous n'avez pas choisi.",miss:"Vous n'utilisez pas Google Photos : passez.",src:["gphoto"]},
+ WA,SIG]},
+{t:"Où vont mes appels et SMS",checks:[
+ {id:"a6",t:"Le transfert d'appel dans le téléphone",why:"Vos appels peuvent être envoyés vers un autre numéro.",brand:1,
+  do:[],ok:"Le transfert est désactivé.",bad:"Un numéro inconnu est indiqué.",
+  miss:"Vous ne trouvez pas : utilisez le code *#21# ci-dessous, il marche sur tous les téléphones.",
+  risk:"Couper un transfert : la personne ne reçoit plus vos appels et peut le remarquer.",src:["sam","pix"]},
+ C21]},
+{t:"Un traceur caché sur moi",checks:[
+ {id:"a7",t:"Rechercher un traceur",why:"Android peut chercher un AirTag ou un autre traceur qui se déplace avec vous.",
+  do:["Ouvrez "+P("Paramètres")+".","Touchez "+P("Sécurité et urgence")+", puis "+P("Alertes de traceurs inconnus")+".","Touchez "+P("Analyser")+" et attendez une dizaine de secondes."],
+  ok:"Aucun traceur trouvé.",bad:"Un traceur apparaît, ou vous avez reçu une alerte.",
+  miss:"Sur Android 11 ou moins : Paramètres, Google, Sécurité personnelle et de l'appareil, Alertes de traceurs inconnus. Il faut Android 6 ou plus.",
+  risk:"Les alertes automatiques demandent la Localisation allumée, peuvent tarder et disparaissent après 48 h. Déplacer ou jeter un traceur peut se remarquer.",src:["gtag"]}
+]},
+{t:"Qui peut entrer dans mon téléphone",checks:[
+ {id:"a8",t:"Micro et caméra",why:"Une appli peut écouter ou filmer sans raison.",
+  do:["Ouvrez "+P("Paramètres")+", puis "+P("Sécurité et confidentialité")+", "+P("Confidentialité")+", "+P("Gestionnaire d'autorisations")+".","Touchez "+P("Micro")+", puis "+P("Appareil photo")+", et lisez les listes."],
+  ok:"Des applis qui en ont besoin (appareil photo, messageries…).",bad:"Une appli inconnue, ou une appli qui n'a aucune raison d'utiliser le micro.",
+  miss:"Autre marque que Pixel : cherchez « autorisations » dans la loupe des Paramètres. "+NV,src:["perm"]},
+ {id:"a9",t:"Les applis inconnues et les empreintes",why:"Une appli de « contrôle parental » ou de « sauvegarde » peut avoir été installée à votre insu.",
+  do:["Parcourez toutes vos pages d'accueil et la liste des applis.","Cherchez une appli que vous n'avez pas installée.","Empreintes enregistrées : "+NV+"."],
+  ok:"Toutes les applis vous disent quelque chose.",bad:"Une appli inconnue.",miss:"",
+  risk:"Selon le Centre Hubertine Auclert, certains logiciels espions préviennent leur auteur si le téléphone ou le numéro change. Ne supprimez rien seule : demandez de l'aide.",src:["cha"]}
+]}
+]};
+const BR={sam:["Samsung",["Ouvrez l'app "+P("Téléphone")+".","Touchez les "+P("trois petits points")+", puis "+P("Paramètres")+".","Touchez "+P("Services supplémentaires")+", puis "+P("Transfert d'appel")+", puis "+P("Appels vocaux")+"."]],
+pix:["Google Pixel",["Ouvrez l'app "+P("Téléphone")+", puis le "+P("menu")+" et "+P("Paramètres")+".","Touchez "+P("Comptes d'appel")+", puis votre opérateur, puis "+P("Transfert d'appel")+".","Ce chemin vient d'une source canadienne : les mots exacts peuvent varier."]],
+oth:["Autre marque",["Le chemin change selon la marque. "+NV,"Le plus simple : utilisez le code *#21# juste en dessous."]]};
+const LB={ok:"Rien d'anormal",bad:"Quelque chose m'inquiète",miss:"Je n'ai pas trouvé"};
+
+const st={i:-1,os:"ios",br:"sam",a:{}};
 const $=id=>document.getElementById(id);
-const list=x=>'<ul>'+x.map(l=>'<li>'+l+'</li>').join('')+'</ul>';
+const L=a=>a.map(x=>'<li>'+x+'</li>').join('');
 const osSw=()=>'<div class="os" role="group" aria-label="Type de téléphone">'+[["ios","iPhone"],["and","Android"]].map(([k,v])=>'<button type="button" data-os="'+k+'" aria-pressed="'+(st.os===k)+'">'+v+'</button>').join('')+'</div>';
+const th=()=>T[st.os];
+const dot=i=>{const c=th()[i].checks.map(c=>st.a[c.id]);return c.includes("bad")?"warn":c.every(Boolean)?"ok":c.some(Boolean)?"skip":""};
 
 function nav(){
- const items=[["Avant de commencer",-1],...steps.map((s,i)=>[s.t,i]),["Mon bilan",5]];
- $("steps").innerHTML=items.map(([t,i])=>'<li><button type="button" data-go="'+i+'"'+(st.i===i?' aria-current="step"':'')+'><i class="'+(st.a[i]||'')+'"></i>'+t+'</button></li>').join('');
+ const it=[["Avant de commencer",-1],...th().map((s,i)=>[s.t,i]),["Mon bilan",5]];
+ $("steps").innerHTML=it.map(([t,i])=>'<li><button type="button" data-go="'+i+'"'+(st.i===i?' aria-current="step"':'')+'><i class="'+(i>=0&&i<5?dot(i):'')+'"></i>'+t+'</button></li>').join('');
 }
 function intro(){
- return '<h1>Savoir, sans rien changer</h1><p class="lead">En dix minutes, regardez qui peut voir votre position, vos messages ou vos appels. Vous ne modifiez rien : vous notez. Vous déciderez ensuite, au moment choisi et de préférence accompagnée, de ce qu\'il faut couper.</p>'
- +'<ol class="rules"><li><b>Ne désactivez rien</b> si cela peut vous mettre en danger. Chaque étape vous dit ce qu\'une modification pourrait révéler.</li><li><b>Ne changez pas vos habitudes</b> d\'un coup : un téléphone soudain verrouillé ou une position qui disparaît peuvent alerter.</li><li><b>Un bilan sans alerte ne prouve rien.</b> Ce parcours ne détecte pas les logiciels espions.</li><li><b>Utilisez un autre appareil</b> pour lire ce parcours si vous pensez que votre téléphone est surveillé : la personne pourrait voir vos recherches.</li></ol>'
- +ref('css','cha')+'<h2>Quel téléphone vérifiez-vous ?</h2>'+osSw()
+ return '<h1>Votre téléphone, vérifié par vous</h1><p class="lead">Ce n\'est pas une appli qui analyse votre téléphone : c\'est un <b>guide</b>. Il vous montre, pas à pas, où regarder dans vos réglages. Vous gardez la main et vous ne changez rien.</p>'
+ +'<ul class="how"><li><b>1. Vous ouvrez</b>Le guide vous dit quelle app ou quel réglage ouvrir, et où toucher.</li><li><b>2. Vous comparez</b>Pour chaque écran, il dit ce qui est normal et ce qui doit vous inquiéter.</li><li><b>3. Vous cochez</b>Une case par vérification. Votre bilan se remplit tout seul à la fin.</li></ul>'
+ +'<h2>Quatre règles de prudence</h2><ol class="rules"><li><b>Ne changez rien</b> si cela peut vous mettre en danger. Chaque vérification dit ce qu\'un changement pourrait révéler.</li><li><b>Gardez vos habitudes</b> : un téléphone soudain verrouillé ou une position qui disparaît peuvent alerter.</li><li><b>Un bilan rassurant ne prouve rien.</b> Ce guide ne détecte pas les logiciels espions.</li><li><b>Lisez ce guide sur un autre appareil</b> si vous pensez que votre téléphone est surveillé, et regardez votre téléphone à côté.</li></ol>'
+ +ref(["css","cha"])
+ +'<h2>Quel téléphone vérifiez-vous ?</h2><p>Une pomme au dos : c\'est un iPhone. Sinon, c\'est très probablement un Android (Samsung, Google Pixel, Xiaomi…).</p>'+osSw()
  +'<div class="nav2"><button class="btn main" type="button" data-go="0">Commencer</button></div>';
 }
+function card(c){
+ const steps=c.brand?BR[st.br][1]:c.do;
+ return '<div class="chk"><h2>'+c.t+'</h2><p class="why">'+c.why+'</p>'
+ +(c.brand?'<p style="margin:0">Votre marque :</p><div class="brand" role="group">'+Object.entries(BR).map(([k,v])=>'<button type="button" data-br="'+k+'" aria-pressed="'+(st.br===k)+'">'+v[0]+'</button>').join('')+'</div>':'')
+ +'<ol class="do">'+L(steps)+'</ol>'
+ +'<div class="trio"><div class="g"><b>C\'est normal si…</b>'+c.ok+'</div><div class="r"><b>Inquiétant si…</b>'+c.bad+'</div>'+(c.miss?'<div class="m"><b>Vous ne trouvez pas ?</b>'+c.miss+'</div>':'')+'</div>'
+ +(c.risk?'<p class="rk">'+c.risk+'</p>':'')
+ +'<fieldset><legend>Ce que vous avez vu</legend>'+Object.entries(LB).map(([k,v])=>'<label><input type="radio" name="'+c.id+'" id="'+c.id+k+'" value="'+k+'"'+(st.a[c.id]===k?' checked':'')+'><span>'+v+'</span></label>').join('')+'</fieldset>'
+ +ref(c.src)+'</div>';
+}
 function step(i){
- const s=steps[i],p=s[st.os];
- return '<div style="color:var(--soft)">Étape '+(i+1)+' sur 5 · '+osSw()+'</div><h1>'+s.t+'</h1>'
- +'<div class="grid"><div class="box"><h3>Où regarder</h3>'+list(p.where)+'</div>'
- +'<div class="box risk"><h3>Si vous modifiez, l\'autre peut le remarquer</h3>'+list(s.risk)+'</div></div>'
- +(s.both.length?'<div class="box" style="margin-top:16px"><h3>Messageries et codes, sur tous les téléphones</h3>'+list(s.both)+'</div>':'')
- +'<div class="box" style="margin-top:16px"><h3>Limites de cette vérification</h3>'+list(s.lim)+'</div>'
- +'<fieldset><legend>Ce que vous avez constaté</legend>'+Object.entries(lbl).map(([k,v])=>'<label><input type="radio" name="r'+i+'" id="r'+i+k+'" value="'+k+'"'+(st.a[i]===k?' checked':'')+'><span>'+v+'</span></label>').join('')+'</fieldset>'
- +ref(...new Set([...p.src,...s.bsrc,...(s.srcx||[])]))
- +'<div class="nav2"><button class="btn" type="button" data-go="'+(i-1)+'">Précédent</button><button class="btn main" type="button" data-go="'+(i+1)+'">'+(i<4?'Étape suivante':'Voir mon bilan')+'</button></div>';
+ const s=th()[i];
+ return '<div style="color:var(--soft)">Étape '+(i+1)+' sur 5 · '+osSw()+'</div><h1>'+s.t+'</h1><p class="lead">'+s.checks.length+' vérifications. Suivez les étapes numérotées, puis cochez ce que vous avez vu.</p>'
+ +s.checks.map(card).join('')
+ +'<div class="nav2">'+(i?'<button class="btn" type="button" data-go="'+(i-1)+'">Précédent</button>':'')+'<button class="btn main" type="button" data-go="'+(i+1)+'">'+(i<4?'Étape suivante':'Voir mon bilan')+'</button></div>';
 }
 function bilan(){
- const w=steps.filter((s,i)=>st.a[i]==="warn").length;
- return '<h1>Mon bilan</h1><p class="lead">'+(w?w+' point'+(w>1?'s':'')+' à examiner avec une personne de confiance.':'Rien constaté dans ce que vous avez regardé. Cela ne garantit pas que le téléphone n\'est pas surveillé.')+'</p>'
- +'<ul class="sum">'+steps.map((s,i)=>'<li>'+s.t+'<em>'+(lbl[st.a[i]]||'Non renseigné')+'</em></li>').join('')+'</ul>'
- +'<h2>Prochaines étapes prudentes</h2><div class="grid"><div class="box"><h3>Avant de couper un accès</h3><ul><li>Gardez une trace : nom de l\'appareil ou du compte, date, photo prise avec un autre appareil.</li><li>Choisissez le moment, et si possible faites-le accompagnée.</li><li>Créez d\'abord une nouvelle adresse e-mail depuis un appareil sûr.</li></ul></div>'
- +'<div class="box risk"><h3>Rappels</h3><ul><li>Ce bilan n\'est conservé nulle part. Notez-le sur papier si besoin.</li><li>Un appel au 3919 ne figure pas sur la facture, mais il peut rester dans le journal d\'appels du téléphone.</li></ul></div></div>'
+ const all=th().flatMap(s=>s.checks.map(c=>[s.t,c]));
+ const bad=all.filter(([,c])=>st.a[c.id]==="bad"),miss=all.filter(([,c])=>st.a[c.id]==="miss"),none=all.filter(([,c])=>!st.a[c.id]);
+ const row=([s,c])=>'<li>'+c.t+'<em>'+(LB[st.a[c.id]]||'Pas encore regardé')+'</em></li>';
+ return '<h1>Mon bilan</h1><p class="lead">'+(bad.length?bad.length+' point'+(bad.length>1?'s':'')+' à regarder avec une personne de confiance. Ne changez rien pour l\'instant.':'Rien d\'anormal dans ce que vous avez regardé. Cela ne garantit pas que le téléphone n\'est pas surveillé.')+'</p>'
+ +(bad.length?'<h2>Ce qui vous inquiète</h2><ul class="sum">'+bad.map(row).join('')+'</ul>':'')
+ +'<h2>Toutes les vérifications</h2><ul class="sum">'+all.map(row).join('')+'</ul>'
+ +(none.length?'<p>'+none.length+' vérification'+(none.length>1?'s':'')+' pas encore regardée'+(none.length>1?'s':'')+'. Vous pouvez y revenir avec le menu.</p>':'')
+ +'<h2>Et maintenant ?</h2><div class="grid"><div class="box"><h3>Avant de couper un accès</h3><ul><li>Gardez une trace : nom de l\'appareil ou de la personne, date. Une photo prise avec un autre appareil vaut mieux qu\'une capture d\'écran, qui part dans la galerie.</li><li>Choisissez le moment, et si possible faites-le accompagnée.</li><li>Créez d\'abord une nouvelle adresse e-mail depuis un appareil sûr.</li></ul></div>'
+ +'<div class="box risk"><h3>À savoir</h3><ul><li>Ce bilan n\'est gardé nulle part. Recopiez-le sur papier si besoin.</li><li>L\'appel au 3919 ne figure pas sur la facture, mais il peut rester dans la liste des appels du téléphone.</li></ul></div></div>'
  +'<h2>Être écoutée, être secourue</h2><div class="help"><div><b>3919</b>Violences Femmes Info. Gratuit, anonyme, 24 h/24, absent des factures. Pas un service d\'urgence.</div><div><b>Tchat</b>Sur solidaritefemmes.org, du lundi au vendredi, de 13 h à 20 h.</div><div><b>114</b>Par SMS, gratuit, 24 h/24, quand vous ne pouvez pas parler (l\'auteur est dans la pièce).</div><div><b>17 ou 112</b>En cas de danger immédiat.</div></div>'
- +ref('sp','tchat')
+ +ref(["sp","tchat"])
  +'<div class="nav2"><button class="btn" type="button" data-go="4">Précédent</button><button class="btn main" type="button" id="wipe">Effacer ce bilan</button></div>';
 }
-function show(){
- $("view").innerHTML=st.i<0?intro():st.i>4?bilan():step(st.i);
- $("view").style.animation="none";$("view").offsetHeight;$("view").style.animation="";
- nav();
-}
+function show(){$("view").innerHTML=st.i<0?intro():st.i>4?bilan():step(st.i);$("view").style.animation="none";$("view").offsetHeight;$("view").style.animation="";nav()}
 $("srcs").innerHTML=keys.map(k=>'<li><a rel="noreferrer" href="'+S[k][1]+'">'+S[k][0]+'</a></li>').join('');
 document.addEventListener("click",e=>{
- const g=e.target.closest("[data-go]"),o=e.target.closest("[data-os]");
+ const g=e.target.closest("[data-go]"),o=e.target.closest("[data-os]"),b=e.target.closest("[data-br]");
  if(g){st.i=+g.dataset.go;show();scrollTo({top:0})}
  else if(o){st.os=o.dataset.os;show()}
+ else if(b){st.br=b.dataset.br;show()}
  else if(e.target.id==="wipe"){st.a={};st.i=-1;show();scrollTo({top:0})}
  else if(e.target.closest("#quit")){st.a={};st.i=-1;$("view").innerHTML="";$("steps").innerHTML="";document.body.classList.add("gone");document.title="Météo";
   if(window.top===window){e.preventDefault();location.replace($("quit").href)}}
 });
-document.addEventListener("change",e=>{const m=e.target.name?.match(/^r(\d)$/);if(m){st.a[m[1]]=e.target.value;nav()}});
+document.addEventListener("change",e=>{if(e.target.type==="radio"){st.a[e.target.name]=e.target.value;nav()}});
 let esc=0;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(++esc>1)$("quit").click();setTimeout(()=>esc=0,800)}});
 if(/Android/i.test(navigator.userAgent))st.os="and";
+if(/Samsung|SM-/i.test(navigator.userAgent))st.br="sam";else if(/Pixel/i.test(navigator.userAgent))st.br="pix";else if(st.os==="and")st.br="oth";
 show();
 }
 </script>
