@@ -99,22 +99,12 @@ body.gone #closed{display:grid}
 @media(prefers-reduced-motion:no-preference){#view{animation:f .2s ease}@keyframes f{from{opacity:0}}}
 /* Page À propos, reprise du modèle de Notenca 1.10.3, sans les QR codes.
    Tout est limité à .apropos : le reste du guide n'est pas touché. */
-.apropos{
-  --bg:light-dark(#ffffff,#0f1530);      /* fond */
-  --ink:light-dark(#131833,#eef0fa);     /* texte */
-  --mute:light-dark(#545a78,#cdd2e8);    /* texte secondaire */
-  --band:#1b2556;                        /* bandeau bleu nuit */
-  --bandink:#ffffff;                     /* texte du bandeau */
-  --bandline:#33407a;                    /* bordure du bandeau */
-  --panel:light-dark(#f2f3f9,#182042);   /* fond des encadrés */
-  --line:light-dark(#d9dcea,#2b3462);    /* bordures */
-  --acc:#76b82a;                         /* vert pomme */
-  --acclight:#a9e06c;                    /* vert clair sur le bandeau */
-  --accbg:light-dark(#f1f8e8,#26331c);   /* fond du volet choisi */
-  color-scheme:light dark;               /* suit l'appareil ; « light » ou « dark » pour forcer */
+.apropos{                                /* couleurs du guide, héritées de :root */
+  --acc:var(--plum);
+  --band:light-dark(#4a3d6b,#332b4b);    /* bandeau prune */
   background:var(--bg);color:var(--ink);
-  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  padding:14px max(5vw,16px) 16px;
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  padding:14px max(4vw,16px) 24px;
 }
 .apropos,.apropos *{box-sizing:border-box;min-width:0}
 .apropos .ap-wrap{max-width:1240px;margin:0 auto}
@@ -205,6 +195,25 @@ body.gone #closed{display:grid}
 .apropos .quit{background:var(--coral);color:#fff;border-radius:999px;min-height:44px;padding:0 22px;font-weight:650;display:inline-flex;align-items:center;text-decoration:none}
 body.gone .apropos{display:none}
 footer .ap-liens{margin:18px 0 0}footer .ap-liens button{background:none;border:0;padding:10px 0;color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Habillage du guide : cartes blanches, prune, corail */
+.apropos .quit{color:light-dark(#fff,#17151b)}
+.apropos h1{font-size:30px;letter-spacing:-.01em}
+.apropos .ap-bar{border-bottom:1px solid var(--line);margin-bottom:12px;padding:8px 0}
+.apropos button{background:var(--card);border-radius:999px;font-weight:650}
+.apropos .ap-chip{border:1.5px solid var(--line);border-radius:999px;font-weight:400}
+.apropos .ap-chip[aria-pressed=true]{background:var(--plum);color:var(--plum-ink);border-color:var(--plum);font-weight:650}
+.apropos .ab-hero{background:var(--band);color:#fff;border:0;box-shadow:var(--sh)}
+.apropos .ab-hero .brand{font:650 24px/1.15 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;letter-spacing:-.01em}
+.apropos .ab-hero .motto em{color:#ffc9bb}
+.apropos .ab-hero .txt{color:#fff;border-left-color:#f0907b}
+.apropos :is(.ab-card,.ab-box){background:var(--card);border-radius:18px;box-shadow:var(--sh)}
+.apropos .ab-card h2{color:var(--plum);font-weight:650}
+.apropos .ab-card :is(p,.n){color:var(--soft)}.apropos .ab-card .lead{color:var(--ink);font-weight:650}
+.apropos .ab-card .n{font:700 14px/26px system-ui,sans-serif;width:26px;text-align:center;border-radius:50%;background:var(--pale);color:var(--plum)}
+.apropos .ab-box h2{font-size:17px;line-height:1.3;letter-spacing:0;text-transform:none;font-weight:650;color:var(--plum)}
+.apropos .ab-box p.mute{color:var(--soft)}
+@media(max-width:760px){.apropos .ab-hero .txt{border-left:0;padding-left:0}}
 </style>
 </head>
 <body>
