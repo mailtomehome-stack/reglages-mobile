@@ -4,99 +4,118 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bilan de mon téléphone</title>
-<meta name="claude:search" content="Guide web en français, pour débutantes, pour vérifier soi-même, sans rien modifier, si un téléphone iPhone ou Android est partagé ou surveillé : partages de position, appareils connectés, renvois d'appels, traceurs et accès au téléphone. Chaque étape indique où regarder, ce qu'une modification pourrait révéler et ses limites, puis un bilan neutre et des numéros d'aide. Ressemble à un assistant pas à pas sobre avec un bouton Quitter.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-rW+wPtjHoJWZ9VBFrJ4QacjRme+kwNCjefcUBpNIHzM='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="claude:search" content="Guide web illustré, en français, pour faire le point soi-même sur les réglages d'un iPhone ou d'un téléphone Android, une vérification par écran. Un téléphone dessiné et animé montre où toucher, puis on coche ce que l'on voit et un bilan se remplit. Sobre, aéré, avec un bouton Quitter toujours visible.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Ao9KL2X3Oac5xI2rtFgoXpFCPfv8gpNpiPVZbGaLUoY='; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#fbfafc,#17151b);--card:light-dark(#ffffff,#201d25);--ink:light-dark(#24212a,#ece9f0);--soft:light-dark(#64606c,#a9a4b2);
---line:light-dark(#e7e4ec,#322e39);--pale:light-dark(#f3f1f6,#26232c);
---plum:light-dark(#4a3d6b,#b9aee0);--plum-ink:light-dark(#ffffff,#17151b);
---coral:light-dark(#c4472f,#f0907b);--ok:light-dark(#3d7a5c,#8ccaa8);--warn:light-dark(#9a6b12,#e3bd6d);
---sh:0 1px 2px rgb(30 20 50/.04),0 6px 20px rgb(30 20 50/.05)}
+--bg:light-dark(#faf9fc,#16141a);--card:light-dark(#ffffff,#1f1c24);--ink:light-dark(#232029,#ece9f1);--soft:light-dark(#67626f,#aaa4b3);
+--line:light-dark(#e8e4ee,#322d3a);--pale:light-dark(#f2eff7,#27232e);
+--plum:light-dark(#6d47b0,#bba4e8);--plum-ink:light-dark(#ffffff,#16141a);--tint:light-dark(#efe8fa,#2c2540);
+--coral:light-dark(#c4472f,#f0907b);--ok:light-dark(#2f7a57,#86cba5);--warn:light-dark(#99680c,#e2bb6a);
+--accbg:var(--tint);--bandink:#fff;--bandline:transparent;--acclight:#ffc9bb;--mute:var(--soft);--panel:var(--card);
+--sh:0 1px 2px rgb(40 20 70/.05),0 10px 30px rgb(40 20 70/.07)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:18px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:var(--plum);text-underline-offset:3px}
 b{font-weight:650}
-button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:8px}
-input:focus-visible+span{outline:3px solid var(--plum);outline-offset:2px}
-header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.bar{max-width:1120px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px)}
-.bar b{font-size:18px;flex:1;color:var(--plum)}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px;border-radius:10px}
+header{background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:1080px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px max(4vw,16px)}
+.bar b{font-size:17px;flex:1;color:var(--plum);display:flex;align-items:center;gap:10px}
+.bar svg{flex:none}
 #quit{background:var(--coral);color:#fff;border-radius:999px;min-height:44px;padding:0 22px;font-weight:650;display:inline-flex;align-items:center;text-decoration:none}
-.note{font-size:15px;color:var(--soft);border-bottom:1px solid var(--line)}
-.note p{max-width:1120px;margin:auto;padding:10px max(4vw,16px)}
-main{max-width:1120px;margin:auto;padding:clamp(24px,4vw,56px) max(4vw,16px) 64px;display:grid;grid-template-columns:minmax(0,240px) minmax(0,720px);gap:clamp(24px,5vw,72px);justify-content:center}
-nav{position:sticky;top:96px;align-self:start}
-nav ol{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-nav button{width:100%;text-align:left;background:none;border:0;border-radius:12px;color:var(--soft);padding:10px 12px;min-height:44px;display:flex;gap:12px;align-items:center;font-size:16px;line-height:1.3}
-nav button:hover{background:var(--pale)}
-nav button[aria-current]{color:var(--ink);font-weight:650;background:var(--pale)}
-nav i{font-style:normal;width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
-nav i.ok{background:var(--ok)}nav i.warn{background:var(--coral)}nav i.skip{background:var(--warn)}
-@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}nav{position:static}nav ol{display:flex;overflow-x:auto;gap:6px;padding-bottom:6px}nav li{flex:none}nav button{border:1px solid var(--line);border-radius:999px;padding:8px 14px}}
-h1{font-size:clamp(30px,4.2vw,40px);line-height:1.12;letter-spacing:-.01em;margin:6px 0 14px;font-weight:700}
-h2{font-size:21px;line-height:1.3;margin:36px 0 10px;font-weight:650}
-h3{font-weight:650}
-.lead{font-size:19px;color:var(--soft);margin:0 0 24px}
-.os{display:inline-flex;background:var(--pale);border-radius:999px;padding:4px;gap:4px;margin:4px 0 8px;vertical-align:middle}
-.os button{background:none;border:0;min-height:40px;padding:0 18px;border-radius:999px;color:var(--soft)}
-.os button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:650;box-shadow:var(--sh)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
-.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:var(--sh)}
-.box h3{margin:0 0 8px;font-size:17px}
-.box ul{margin:0;padding-left:20px}.box li+li{margin-top:8px}
-.risk{background:var(--pale);box-shadow:none}
-.src{font-size:14px;color:var(--soft);margin:16px 0 0;line-height:1.5}
-.src a{color:inherit}
+.prog{height:4px;background:var(--line)}.prog i{display:block;height:100%;background:var(--plum);width:0;transition:width .4s ease}
+main{max-width:1080px;margin:auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 56px}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.1;letter-spacing:-.015em;margin:0 0 12px;font-weight:700}
+h2{font-size:20px;line-height:1.3;margin:0 0 8px;font-weight:650}
+.lead{font-size:19px;color:var(--soft);margin:0 0 22px;max-width:40ch}
+.small{font-size:15px;color:var(--soft)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,5vw,64px);align-items:center;min-height:min(70vh,620px)}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero .ph{order:-1;max-width:220px;margin:auto}}
+.pick{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 18px}
+.pick button{flex:1 1 150px;display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 18px;border-radius:20px;border:1.5px solid var(--line);background:var(--card);box-shadow:var(--sh);font-weight:650;font-size:19px;text-align:left}
+.pick button:hover{border-color:var(--plum)}
+.pick button[aria-pressed=true]{border-color:var(--plum);background:var(--tint)}
+.rules{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.rules li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--sh);font-size:16px;color:var(--soft)}
+.rules b{display:block;color:var(--ink);font-size:18px;margin:10px 0 4px}
+.ico{width:44px;height:44px;border-radius:14px;background:var(--tint);display:grid;place-items:center}
+.ck{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,5vw,60px);align-items:start}
+@media(max-width:760px){.ck{grid-template-columns:minmax(0,1fr)}.ck .ph{position:static;max-width:180px;margin:0 auto}}
+.ph{position:sticky;top:96px}
+.ph svg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 30px rgb(40 20 70/.16))}
+.cap{font-size:13px;color:var(--soft);text-align:center;margin-top:8px}
+.eyebrow{font-size:15px;color:var(--soft);margin:0 0 6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.why{color:var(--soft);margin:0 0 18px;font-size:18px}
+.do{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.do button{width:100%;text-align:left;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:12px 14px;border-radius:16px;border:1.5px solid transparent;background:none;line-height:1.5}
+.do button:hover{background:var(--pale)}
+.do button[aria-current]{background:var(--card);border-color:var(--plum);box-shadow:var(--sh)}
+.do span.n{width:30px;height:30px;border-radius:50%;background:var(--tint);color:var(--plum);display:grid;place-items:center;font-weight:700;font-size:15px}
+.do button[aria-current] span.n{background:var(--plum);color:var(--plum-ink)}
 .tag{font-size:13px;color:var(--warn);border:1px solid currentColor;border-radius:6px;padding:0 6px;margin-left:4px;white-space:nowrap}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:0 0 28px;padding:0;list-style:none}
-.how li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--sh);font-size:16px;color:var(--soft)}
-.how b{display:block;font-size:18px;margin-bottom:4px;color:var(--plum)}
-.rules{counter-reset:r;list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.rules li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px 14px 56px;position:relative}
-.rules li::before{counter-increment:r;content:counter(r);position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--pale);color:var(--plum);display:grid;place-items:center;font-weight:700;font-size:15px}
-.chk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px);margin-top:20px;box-shadow:var(--sh)}
-.chk h2{margin:0 0 4px}
-.why{color:var(--soft);margin:0 0 14px}
-.do{margin:0 0 16px;padding:0;list-style:none;counter-reset:d}
-.do li{counter-increment:d;position:relative;padding:4px 0 4px 40px;margin:4px 0}
-.do li::before{content:counter(d);position:absolute;left:0;top:4px;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--plum);color:var(--plum);display:grid;place-items:center;font-size:14px;font-weight:700}
-.trio{display:grid;gap:8px}
-.trio div{border-radius:12px;padding:12px 16px;font-size:16px;background:var(--pale);border-left:4px solid var(--line)}
-.trio b{display:block;margin-bottom:2px}
-.g{border-left-color:var(--ok)!important}.r{border-left-color:var(--coral)!important}.m{border-left-color:var(--warn)!important}
-.rk{margin:14px 0 0;font-size:16px;color:var(--soft)}
-.rk::before{content:"Attention : ";font-weight:650;color:var(--coral)}
-.brand{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
-.brand button,fieldset span{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);display:inline-flex;align-items:center}
-.brand button[aria-pressed=true],fieldset input:checked+span{border-color:var(--plum);background:var(--plum);color:var(--plum-ink)}
-fieldset{border:0;border-top:1px solid var(--line);padding:16px 0 0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px}
-legend{float:left;width:100%;font-weight:650;margin-bottom:8px;font-size:16px}
-fieldset label{position:relative}
-fieldset input{position:absolute;opacity:0}
-.nav2{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap;justify-content:space-between}
-.btn{min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:650}
+.look{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:0 0 14px}
+.look div{border-radius:16px;padding:12px 16px;font-size:16px;background:var(--card);border:1px solid var(--line)}
+.look b{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.look i{width:10px;height:10px;border-radius:50%;flex:none}
+.attn{display:flex;gap:12px;align-items:flex-start;background:light-dark(#fdf0ec,#33201c);border-radius:16px;padding:12px 16px;font-size:16px;margin:0 0 14px}
+.attn svg{flex:none;margin-top:2px}
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--plum);font-size:16px}
+details p{margin:0 0 12px;font-size:16px}
+.src{font-size:14px;color:var(--soft);line-height:1.5}
+.src a{color:inherit}
+.ans{margin-top:22px}
+.ans p{font-weight:650;margin:0 0 10px}
+.ans div{display:flex;flex-wrap:wrap;gap:10px}
+.ans button{flex:1 1 170px;min-height:56px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px}
+.ans button[aria-pressed=true]{border-color:var(--plum);background:var(--plum);color:var(--plum-ink)}
+.nav2{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap;justify-content:space-between}
+.btn{min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:650}
 .btn.main{background:var(--plum);border-color:var(--plum);color:var(--plum-ink);margin-left:auto}
-.sum{list-style:none;padding:0;margin:0;display:grid;gap:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.sum li{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line)}
-.sum li:first-child{border-top:0}
-.sum em{font-style:normal;font-weight:650;color:var(--soft)}
-.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:12px}
-.help div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;font-size:16px;color:var(--soft)}
-.help b{font-size:26px;display:block;line-height:1.2;color:var(--plum);margin-bottom:4px}
+.toc{margin:0 0 14px}
+.toc ol{list-style:none;padding:0;margin:6px 0 10px;display:grid;gap:2px}
+.toc ol button{width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:8px 10px;min-height:44px;display:flex;gap:10px;align-items:center;font-size:16px}
+.toc ol button:hover{background:var(--pale)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--coral)}.dot.miss{background:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.stats div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;box-shadow:var(--sh)}
+.stats b{display:block;font-size:38px;line-height:1.1}.stats div{font-size:14px;line-height:1.3}
+.sum{list-style:none;padding:0;margin:0 0 22px;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.sum li{display:flex;gap:12px;align-items:center;padding:12px 18px;border-top:1px solid var(--line)}
+.sum li:first-child{border-top:0}.sum em{margin-left:auto;font-style:normal;color:var(--soft);font-size:15px;text-align:right}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.box h2{font-size:18px}.box ul{margin:0;padding-left:20px;font-size:16px}.box li+li{margin-top:6px}
+.help{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin:10px 0}
+.help div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;font-size:15px;color:var(--soft)}
+.help b{font-size:26px;display:block;line-height:1.2;color:var(--plum)}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-footer div{max-width:1120px;margin:auto;padding:28px max(4vw,16px) 40px}
+footer>div{max-width:1080px;margin:auto;padding:24px max(4vw,16px) 36px}
 footer ol{padding-left:20px;margin:8px 0 0;columns:2 320px}footer li{margin:4px 0;break-inside:avoid}
 footer a{color:inherit}
 #closed{display:none;min-height:70vh;place-items:center;text-align:center;padding:40px 16px}
-body.gone header,body.gone .note,body.gone main,body.gone footer{display:none}
+body.gone header,body.gone main,body.gone footer{display:none}
 body.gone #closed{display:grid}
-@media(prefers-reduced-motion:no-preference){#view{animation:f .2s ease}@keyframes f{from{opacity:0}}}
+/* animations du téléphone dessiné */
+@keyframes tap{0%,40%{transform:scale(.6);opacity:0}55%{opacity:.9}100%{transform:scale(1.7);opacity:0}}
+@keyframes press{0%,45%{transform:translate(0,0)}55%{transform:translate(0,3px)}70%,100%{transform:translate(0,0)}}
+@keyframes slide{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes fade{from{opacity:0}}
+.rip{transform-box:fill-box;transform-origin:center;animation:tap 1.6s ease-out infinite}
+.fin{animation:press 1.6s ease-in-out infinite}
+.scr{animation:slide .35s ease}
+.bob{animation:bob 4s ease-in-out infinite}
+#view{animation:fade .25s ease}
+@media(prefers-reduced-motion:reduce){.rip,.fin,.scr,.bob,#view{animation:none}.prog i{transition:none}}
 /* Page À propos, reprise du modèle de Notenca 1.10.3, sans les QR codes.
    Tout est limité à .apropos : le reste du guide n'est pas touché. */
 .apropos{                                /* couleurs du guide, héritées de :root */
@@ -217,12 +236,8 @@ footer .ap-liens{margin:18px 0 0}footer .ap-liens button{background:none;border:
 </style>
 </head>
 <body>
-<header><div class="bar"><b>Bilan de mon téléphone</b><a id="quit" href="https://meteofrance.com/" target="_top" rel="noreferrer noopener">Quitter</a></div></header>
-<div class="note"><p>Rien n'est enregistré ni envoyé : cette page ne fait aucune connexion et fermer l'onglet efface vos réponses. <b>Quitter</b> (ou deux fois la touche Échap) ouvre la météo. L'historique du navigateur garde l'adresse de la page : utilisez si possible la navigation privée ou un appareil auquel l'autre personne n'a pas accès.</p></div>
-<main>
-<nav aria-label="Étapes"><ol id="steps"></ol></nav>
-<section id="view" aria-live="polite"></section>
-</main>
+<header><div class="bar"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg>Bilan de mon téléphone</b><a id="quit" href="https://meteofrance.com/" target="_top" rel="noreferrer noopener">Quitter</a></div><div class="prog"><i id="pg"></i></div></header>
+<main><section id="view" aria-live="polite"></section></main>
 <footer><div><b>Sources</b> (consultées entre novembre et décembre 2026)<ol id="srcs"></ol><p class="ap-liens"><button type="button" popovertarget="apropos" popovertargetaction="show" data-ap="">À propos</button> · <button type="button" popovertarget="apropos" popovertargetaction="show" data-ap="droits">Mentions légales et contact</button></p></div></footer>
 <section class="apropos" id="apropos" popover aria-labelledby="ap-titre" data-volet="">
   <div class="ap-wrap">
@@ -338,7 +353,7 @@ ios:[
  {id:"i6",t:"Le renvoi d'appel",why:"Vos appels peuvent être envoyés vers un autre numéro.",
   do:["Ouvrez "+P("Réglages")+", puis "+P("Apps")+".","Touchez "+P("Téléphone")+", puis "+P("Renvoi d'appel")+"."],
   ok:"Le bouton est gris (désactivé).",bad:"Le bouton est vert et un numéro inconnu s'affiche.",
-  miss:"« Renvoi d'appel » n'apparaît pas : cela dépend de l'opérateur. Utilisez le code *#21# ci-dessous.",
+  miss:"« Renvoi d'appel » n'apparaît pas : cela dépend de l'opérateur. Utilisez le code *#21# à l'écran suivant.",
   risk:"Couper un renvoi : la personne ne reçoit plus vos appels et peut le remarquer.",src:["fwd"]},
  {id:"i7",t:"Le transfert de SMS",why:"Vos SMS peuvent arriver aussi sur un autre appareil Apple.",
   do:["Ouvrez "+P("Réglages")+", puis "+P("Apps")+", puis "+P("Messages")+".","Touchez "+P("Transfert de SMS")+" : la liste des appareils qui reçoivent vos SMS s'affiche."],
@@ -358,7 +373,7 @@ ios:[
   miss:"Face ID : pas vérifiable. Seule la réinitialisation l'efface.",
   risk:"Réinitialiser Face ID ou changer le code se remarque si l'autre personne ouvrait le téléphone.",src:["touch","face"]},
  {id:"i10",t:"Les apps inconnues et leurs autorisations",why:"Une app installée à votre insu peut écouter ou suivre.",
-  do:["Ouvrez "+P("Réglages")+", puis "+P("Apps")+" : c'est la liste complète.","Dans le Contrôle de sécurité (étape 1), la partie sur les apps montre celles qui ont accès au micro, à la caméra ou à la position."],
+  do:["Ouvrez "+P("Réglages")+", puis "+P("Apps")+" : c'est la liste complète.","Dans le Contrôle de sécurité (premier écran), la partie sur les apps montre celles qui ont accès au micro, à la caméra ou à la position."],
   ok:"Toutes les apps vous disent quelque chose.",bad:"Une app inconnue, ou une app qui a accès au micro sans raison.",miss:"",
   risk:"Selon le Centre Hubertine Auclert, certains logiciels espions préviennent leur auteur si le téléphone change. Ne supprimez rien seule.",src:["apple","list1","cha"]}
 ]}
@@ -391,7 +406,7 @@ and:[
 {t:"Où vont mes appels et SMS",checks:[
  {id:"a6",t:"Le transfert d'appel dans le téléphone",why:"Vos appels peuvent être envoyés vers un autre numéro.",brand:1,
   do:[],ok:"Le transfert est désactivé.",bad:"Un numéro inconnu est indiqué.",
-  miss:"Vous ne trouvez pas : utilisez le code *#21# ci-dessous, il marche sur tous les téléphones.",
+  miss:"Vous ne trouvez pas : utilisez le code *#21# à l'écran suivant, il marche sur tous les téléphones.",
   risk:"Couper un transfert : la personne ne reçoit plus vos appels et peut le remarquer.",src:["sam","pix"]},
  C21]},
 {t:"Un traceur caché sur moi",checks:[
@@ -414,70 +429,144 @@ and:[
 ]};
 const BR={sam:["Samsung",["Ouvrez l'app "+P("Téléphone")+".","Touchez les "+P("trois petits points")+", puis "+P("Paramètres")+".","Touchez "+P("Services supplémentaires")+", puis "+P("Transfert d'appel")+", puis "+P("Appels vocaux")+"."]],
 pix:["Google Pixel",["Ouvrez l'app "+P("Téléphone")+", puis le "+P("menu")+" et "+P("Paramètres")+".","Touchez "+P("Comptes d'appel")+", puis votre opérateur, puis "+P("Transfert d'appel")+".","Ce chemin vient d'une source canadienne : les mots exacts peuvent varier."]],
-oth:["Autre marque",["Le chemin change selon la marque. "+NV,"Le plus simple : utilisez le code *#21# juste en dessous."]]};
+oth:["Autre marque",["Le chemin change selon la marque. "+NV,"Le plus simple : utilisez le code *#21# à l'écran suivant."]]};
 const LB={ok:"Rien d'anormal",bad:"Quelque chose m'inquiète",miss:"Je n'ai pas trouvé"};
 
-const st={i:-1,os:"ios",br:"sam",a:{}};
-const $=id=>document.getElementById(id);
-const L=a=>a.map(x=>'<li>'+x+'</li>').join('');
-const osSw=()=>'<div class="os" role="group" aria-label="Type de téléphone">'+[["ios","iPhone"],["and","Android"]].map(([k,v])=>'<button type="button" data-os="'+k+'" aria-pressed="'+(st.os===k)+'">'+v+'</button>').join('')+'</div>';
-const th=()=>T[st.os];
-const dot=i=>{const c=th()[i].checks.map(c=>st.a[c.id]);return c.includes("bad")?"warn":c.every(Boolean)?"ok":c.some(Boolean)?"skip":""};
 
-function nav(){
- const it=[["Avant de commencer",-1],...th().map((s,i)=>[s.t,i]),["Mon bilan",5]];
- $("steps").innerHTML=it.map(([t,i])=>'<li><button type="button" data-go="'+i+'"'+(st.i===i?' aria-current="step"':'')+'><i class="'+(i>=0&&i<5?dot(i):'')+'"></i>'+t+'</button></li>').join('');
+const st={i:-2,os:"ios",br:"sam",a:{},k:0,auto:true};
+const $=id=>document.getElementById(id);
+const strip=x=>x.replace(/<[^>]+>/g,"");
+const cut=(x,n)=>x.length>n?x.slice(0,n-1)+"…":x;
+const list=()=>T[st.os].flatMap(s=>s.checks.map(c=>({th:s.t,c})));
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Téléphone dessiné : un schéma, pas une capture d'écran */
+function frame(inner){
+ const notch=st.os==="ios"?'<rect x="86" y="22" width="48" height="13" rx="6.5" fill="#111"/>':'<circle cx="110" cy="28" r="5" fill="#111"/>';
+ return '<svg viewBox="0 0 220 440" role="img" aria-label="Schéma de téléphone"><rect x="4" y="4" width="212" height="432" rx="34" fill="#2a2633"/><rect x="7" y="7" width="206" height="426" rx="31" fill="#3a3544"/>'
+ +'<rect x="13" y="13" width="194" height="414" rx="25" fill="var(--card)"/>'+notch
+ +'<text x="30" y="31" font-size="10" font-weight="600" fill="var(--ink)">9:41</text><rect x="168" y="24" width="20" height="9" rx="2.5" fill="none" stroke="var(--ink)" stroke-width="1.2"/><rect x="170" y="26" width="13" height="5" rx="1" fill="var(--ink)"/>'
+ +'<g class="scr">'+inner+'</g></svg>';
 }
-function intro(){
- return '<h1>Votre téléphone, vérifié par vous</h1><p class="lead">Ce n\'est pas une appli qui analyse votre téléphone : c\'est un <b>guide</b>. Il vous montre, pas à pas, où regarder dans vos réglages. Vous gardez la main et vous ne changez rien.</p>'
- +'<ul class="how"><li><b>1. Vous ouvrez</b>Le guide vous dit quelle app ou quel réglage ouvrir, et où toucher.</li><li><b>2. Vous comparez</b>Pour chaque écran, il dit ce qui est normal et ce qui doit vous inquiéter.</li><li><b>3. Vous cochez</b>Une case par vérification. Votre bilan se remplit tout seul à la fin.</li></ul>'
- +'<h2>Quatre règles de prudence</h2><ol class="rules"><li><b>Ne changez rien</b> si cela peut vous mettre en danger. Chaque vérification dit ce qu\'un changement pourrait révéler.</li><li><b>Gardez vos habitudes</b> : un téléphone soudain verrouillé ou une position qui disparaît peuvent alerter.</li><li><b>Un bilan rassurant ne prouve rien.</b> Ce guide ne détecte pas les logiciels espions.</li><li><b>Lisez ce guide sur un autre appareil</b> si vous pensez que votre téléphone est surveillé, et regardez votre téléphone à côté.</li></ol>'
+const touch=(x,y)=>'<g class="fin"><circle class="rip" cx="'+x+'" cy="'+y+'" r="16" fill="none" stroke="var(--coral)" stroke-width="3"/><circle cx="'+x+'" cy="'+y+'" r="12" fill="#1b1820" fill-opacity=".45" stroke="#fff" stroke-width="2.5"/></g>';
+const T_=(x,y,t,o)=>'<text x="'+x+'" y="'+y+'" '+(o||'')+'>'+t+'</text>';
+function home(lbl){
+ let g="";const hi=9;
+ for(let r=0;r<5;r++)for(let c=0;c<4;c++){const n=r*4+c,x=30+c*42,y=70+r*58;
+  g+='<rect x="'+x+'" y="'+y+'" width="34" height="34" rx="9" fill="'+(n===hi?'var(--plum)':'var(--pale)')+'"/>';
+  if(n===hi)g+=T_(x+17,y+47,cut(lbl,14),'font-size="9" font-weight="700" text-anchor="middle" fill="var(--ink)"');
+  else g+='<rect x="'+(x+7)+'" y="'+(y+40)+'" width="20" height="4" rx="2" fill="var(--line)"/>';}
+ return frame(g+'<rect x="30" y="372" width="160" height="40" rx="14" fill="var(--pale)"/>'+touch(30+1*42+17,70+2*58+17));
+}
+function rows(title,lbl,tap){
+ let g=T_(26,64,cut(title,24),'font-size="15" font-weight="700" fill="var(--ink)"');
+ for(let i=0;i<6;i++){const y=84+i*46,on=lbl&&i===2;
+  g+='<rect x="22" y="'+y+'" width="176" height="38" rx="10" fill="'+(on?'var(--tint)':'var(--pale)')+'"'+(on?' stroke="var(--plum)" stroke-width="1.5"':'')+'/>'
+   +'<rect x="32" y="'+(y+10)+'" width="18" height="18" rx="5" fill="'+(on?'var(--plum)':'var(--line)')+'"/>'
+   +(on?T_(58,y+24,cut(lbl,20),'font-size="12" font-weight="650" fill="var(--ink)"'):'<rect x="58" y="'+(y+15)+'" width="'+(60+(i*37)%70)+'" height="7" rx="3.5" fill="var(--line)"/>')
+   +'<path d="M184 '+(y+14)+'l5 5-5 5" fill="none" stroke="var(--soft)" stroke-width="1.6"/>';}
+ return frame(g+(lbl&&tap!==false?touch(150,84+2*46+19):''));
+}
+function keypad(code){
+ let g='<text x="110" y="92" font-size="24" font-weight="600" text-anchor="middle" fill="var(--ink)">'+code+'</text>';
+ const k=["1","2","3","4","5","6","7","8","9","*","0","#"];
+ k.forEach((t,n)=>{const x=56+(n%3)*54,y=136+Math.floor(n/3)*54;g+='<circle cx="'+x+'" cy="'+y+'" r="21" fill="var(--pale)"/>'+T_(x,y+6,t,'font-size="17" text-anchor="middle" fill="var(--ink)"')});
+ g+='<circle cx="110" cy="368" r="24" fill="var(--ok)"/><path d="M101 362c2 7 7 12 14 14l4-4 6 3-2 6c-14 0-25-11-25-25l6-2 3 6z" fill="#fff"/>';
+ return frame(g+touch(110,368));
+}
+function browser(url){
+ let g='<rect x="22" y="48" width="176" height="28" rx="14" fill="var(--pale)"/>'+T_(110,66,cut(url,24),'font-size="11" text-anchor="middle" fill="var(--ink)"');
+ for(let i=0;i<5;i++)g+='<rect x="26" y="'+(100+i*30)+'" width="'+(150-(i*29)%60)+'" height="9" rx="4.5" fill="var(--line)"/>';
+ return frame(g+'<rect x="26" y="270" width="168" height="44" rx="12" fill="var(--tint)" stroke="var(--plum)" stroke-width="1.5"/>'+T_(40,297,"Vos appareils",'font-size="12" font-weight="650" fill="var(--ink)"')+touch(160,292));
+}
+function screenFor(steps,k){
+ const s=steps[k]||"",b=[...s.matchAll(/<b>(.*?)<\/b>/g)].map(m=>strip(m[1]));
+ const prev=k?[...(steps[k-1]||"").matchAll(/<b>(.*?)<\/b>/g)].map(m=>strip(m[1])).pop():"";
+ if(/\*#21#/.test(s)&&/Tapez/.test(s))return keypad("*#21#");
+ if(/navigateur/.test(s))return browser(b[0]||"");
+ if(/^Ouvrez/.test(strip(s))&&b.length===1)return home(b[0]);
+ if(b.length)return rows(b.length>1?b[b.length-2]:(prev||b[0]),b[b.length-1]);
+ return rows(prev||"Réglages","",false);
+}
+
+/* Icônes simples */
+const I={
+eye:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+hand:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="2"><path d="M12 3v9M8 6v7M16 6v7M5 10v4a7 7 0 0 0 14 0v-4"/></svg>',
+check:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="2.2"><path d="M4 12l5 5L20 6"/></svg>',
+shield:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--plum)" stroke-width="2"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/></svg>',
+warn:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--coral)" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>',
+ios:'<svg width="34" height="52" viewBox="0 0 34 52"><rect x="1" y="1" width="32" height="50" rx="8" fill="var(--pale)" stroke="var(--ink)" stroke-width="2"/><rect x="12" y="5" width="10" height="3" rx="1.5" fill="var(--ink)"/></svg>',
+and:'<svg width="34" height="52" viewBox="0 0 34 52"><rect x="1" y="1" width="32" height="50" rx="5" fill="var(--pale)" stroke="var(--ink)" stroke-width="2"/><circle cx="17" cy="6" r="1.8" fill="var(--ink)"/></svg>'
+};
+
+let timer=0;
+function prog(){const n=list().length,p=st.i<0?0:Math.min(1,st.i/n);$("pg").style.width=(p*100)+"%"}
+function welcome(){
+ return '<div class="hero"><div><h1>Faites le point sur votre téléphone</h1><p class="lead">Un guide pas à pas : vous regardez vos réglages, vous cochez ce que vous voyez. Rien n\'est enregistré.</p>'
+ +'<p style="font-weight:650;margin:0 0 4px">Quel est votre téléphone ?</p><div class="pick">'+[["ios","iPhone"],["and","Android"]].map(([k,v])=>'<button type="button" data-start="'+k+'" aria-pressed="'+(st.os===k)+'">'+I[k]+v+'</button>').join('')+'</div>'
+ +'<p class="small">Une pomme au dos : c\'est un iPhone. Sinon, c\'est très probablement un Android. <b>Quitter</b>, en haut, ou deux fois la touche Échap ferme le guide à tout moment.</p></div>'
+ +'<div class="ph bob">'+home("Réglages")+'</div></div>';
+}
+function prudence(){
+ return '<p class="eyebrow">Avant de commencer</p><h1>Quatre repères</h1><p class="lead">À lire une fois. Ils vous accompagnent ensuite à chaque écran.</p>'
+ +'<ul class="rules">'
+ +'<li><span class="ico">'+I.eye+'</span><b>Regardez, ne changez rien</b>Un réglage modifié peut se remarquer. Chaque écran dit ce qu\'un changement pourrait révéler.</li>'
+ +'<li><span class="ico">'+I.hand+'</span><b>Gardez vos habitudes</b>Un téléphone soudain verrouillé, ou une position qui disparaît, peuvent attirer l\'attention.</li>'
+ +'<li><span class="ico">'+I.shield+'</span><b>Rassurant ne veut pas dire sûr</b>Ce guide ne détecte pas les logiciels espions.</li>'
+ +'<li><span class="ico">'+I.check+'</span><b>Un autre appareil, c\'est mieux</b>Lisez ce guide sur un autre appareil ou en navigation privée, et regardez votre téléphone à côté.</li></ul>'
  +ref(["css","cha"])
- +'<h2>Quel téléphone vérifiez-vous ?</h2><p>Une pomme au dos : c\'est un iPhone. Sinon, c\'est très probablement un Android (Samsung, Google Pixel, Xiaomi…).</p>'+osSw()
- +'<div class="nav2"><button class="btn main" type="button" data-go="0">Commencer</button></div>';
+ +'<div class="nav2"><button class="btn" type="button" data-go="-2">Retour</button><button class="btn main" type="button" data-go="0">C\'est parti</button></div>';
 }
-function card(c){
- const steps=c.brand?BR[st.br][1]:c.do;
- return '<div class="chk"><h2>'+c.t+'</h2><p class="why">'+c.why+'</p>'
- +(c.brand?'<p style="margin:0">Votre marque :</p><div class="brand" role="group">'+Object.entries(BR).map(([k,v])=>'<button type="button" data-br="'+k+'" aria-pressed="'+(st.br===k)+'">'+v[0]+'</button>').join('')+'</div>':'')
- +'<ol class="do">'+L(steps)+'</ol>'
- +'<div class="trio"><div class="g"><b>C\'est normal si…</b>'+c.ok+'</div><div class="r"><b>Inquiétant si…</b>'+c.bad+'</div>'+(c.miss?'<div class="m"><b>Vous ne trouvez pas ?</b>'+c.miss+'</div>':'')+'</div>'
- +(c.risk?'<p class="rk">'+c.risk+'</p>':'')
- +'<fieldset><legend>Ce que vous avez vu</legend>'+Object.entries(LB).map(([k,v])=>'<label><input type="radio" name="'+c.id+'" id="'+c.id+k+'" value="'+k+'"'+(st.a[c.id]===k?' checked':'')+'><span>'+v+'</span></label>').join('')+'</fieldset>'
- +ref(c.src)+'</div>';
-}
-function step(i){
- const s=th()[i];
- return '<div style="color:var(--soft)">Étape '+(i+1)+' sur 5 · '+osSw()+'</div><h1>'+s.t+'</h1><p class="lead">'+s.checks.length+' vérifications. Suivez les étapes numérotées, puis cochez ce que vous avez vu.</p>'
- +s.checks.map(card).join('')
- +'<div class="nav2">'+(i?'<button class="btn" type="button" data-go="'+(i-1)+'">Précédent</button>':'')+'<button class="btn main" type="button" data-go="'+(i+1)+'">'+(i<4?'Étape suivante':'Voir mon bilan')+'</button></div>';
+function steps(c){return c.brand?BR[st.br][1]:c.do}
+function check(n){
+ const L=list(),{th,c}=L[n],S_=steps(c),a=st.a[c.id];
+ if(st.k>=S_.length)st.k=0;
+ const dots=L.map((x,j)=>'<li><button type="button" data-go="'+j+'"><span class="dot '+(st.a[x.c.id]||'')+'"></span>'+x.c.t+'</button></li>').join('');
+ return '<div class="ck"><div class="ph" id="ph">'+screenFor(S_,st.k)+'<p class="cap">Schéma simplifié : les écrans réels peuvent différer.</p></div><div>'
+ +'<p class="eyebrow">'+th+' · '+(n+1)+' sur '+L.length+'</p><h1>'+c.t+'</h1><p class="why">'+c.why+'</p>'
+ +(c.brand?'<div class="pick" role="group" aria-label="Votre marque">'+Object.entries(BR).map(([k,v])=>'<button type="button" style="min-height:52px;font-size:17px" data-br="'+k+'" aria-pressed="'+(st.br===k)+'">'+v[0]+'</button>').join('')+'</div>':'')
+ +'<ol class="do">'+S_.map((x,j)=>'<li><button type="button" data-k="'+j+'"'+(j===st.k?' aria-current="step"':'')+'><span class="n">'+(j+1)+'</span><span>'+x+'</span></button></li>').join('')+'</ol>'
+ +'<div class="look"><div><b><i style="background:var(--ok)"></i>Normal</b>'+c.ok+'</div><div><b><i style="background:var(--coral)"></i>Inquiétant</b>'+c.bad+'</div></div>'
+ +(c.risk?'<div class="attn">'+I.warn+'<span>'+c.risk+'</span></div>':'')
+ +(c.miss?'<details><summary>Vous ne trouvez pas ?</summary><p>'+c.miss+'</p></details>':'')
+ +'<details><summary>Sources</summary>'+ref(c.src)+'</details>'
+ +'<div class="ans"><p>Ce que vous avez vu</p><div>'+Object.entries(LB).map(([k,v])=>'<button type="button" data-a="'+k+'" aria-pressed="'+(a===k)+'"><span class="dot '+k+'"></span>'+v+'</button>').join('')+'</div></div>'
+ +'<div class="nav2"><button class="btn" type="button" data-go="'+(n?n-1:-1)+'">Précédent</button><button class="btn main" type="button" data-go="'+(n+1)+'">'+(n<L.length-1?'Suivant':'Voir mon bilan')+'</button></div>'
+ +'<details class="toc"><summary>Toutes les vérifications</summary><ol>'+dots+'</ol></details>'
+ +'</div></div>';
 }
 function bilan(){
- const all=th().flatMap(s=>s.checks.map(c=>[s.t,c]));
- const bad=all.filter(([,c])=>st.a[c.id]==="bad"),miss=all.filter(([,c])=>st.a[c.id]==="miss"),none=all.filter(([,c])=>!st.a[c.id]);
- const row=([s,c])=>'<li>'+c.t+'<em>'+(LB[st.a[c.id]]||'Pas encore regardé')+'</em></li>';
- return '<h1>Mon bilan</h1><p class="lead">'+(bad.length?bad.length+' point'+(bad.length>1?'s':'')+' à regarder avec une personne de confiance. Ne changez rien pour l\'instant.':'Rien d\'anormal dans ce que vous avez regardé. Cela ne garantit pas que le téléphone n\'est pas surveillé.')+'</p>'
- +(bad.length?'<h2>Ce qui vous inquiète</h2><ul class="sum">'+bad.map(row).join('')+'</ul>':'')
- +'<h2>Toutes les vérifications</h2><ul class="sum">'+all.map(row).join('')+'</ul>'
- +(none.length?'<p>'+none.length+' vérification'+(none.length>1?'s':'')+' pas encore regardée'+(none.length>1?'s':'')+'. Vous pouvez y revenir avec le menu.</p>':'')
- +'<h2>Et maintenant ?</h2><div class="grid"><div class="box"><h3>Avant de couper un accès</h3><ul><li>Gardez une trace : nom de l\'appareil ou de la personne, date. Une photo prise avec un autre appareil vaut mieux qu\'une capture d\'écran, qui part dans la galerie.</li><li>Choisissez le moment, et si possible faites-le accompagnée.</li><li>Créez d\'abord une nouvelle adresse e-mail depuis un appareil sûr.</li></ul></div>'
- +'<div class="box risk"><h3>À savoir</h3><ul><li>Ce bilan n\'est gardé nulle part. Recopiez-le sur papier si besoin.</li><li>L\'appel au 3919 ne figure pas sur la facture, mais il peut rester dans la liste des appels du téléphone.</li></ul></div></div>'
- +'<h2>Être écoutée, être secourue</h2><div class="help"><div><b>3919</b>Violences Femmes Info. Gratuit, anonyme, 24 h/24, absent des factures. Pas un service d\'urgence.</div><div><b>Tchat</b>Sur solidaritefemmes.org, du lundi au vendredi, de 13 h à 20 h.</div><div><b>114</b>Par SMS, gratuit, 24 h/24, quand vous ne pouvez pas parler (l\'auteur est dans la pièce).</div><div><b>17 ou 112</b>En cas de danger immédiat.</div></div>'
+ const L=list(),cnt=k=>L.filter(x=>st.a[x.c.id]===k).length,bad=L.filter(x=>st.a[x.c.id]==="bad"),none=L.filter(x=>!st.a[x.c.id]).length;
+ const row=x=>'<li><span class="dot '+(st.a[x.c.id]||'')+'"></span>'+x.c.t+'<em>'+(LB[st.a[x.c.id]]||'À regarder')+'</em></li>';
+ return '<p class="eyebrow">Fin du parcours</p><h1>Mon bilan</h1><p class="lead">'+(bad.length?bad.length+' point'+(bad.length>1?'s':'')+' à regarder avec une personne de confiance. Ne changez rien pour l\'instant.':'Rien d\'anormal dans ce que vous avez regardé. Cela ne garantit pas que le téléphone n\'est pas surveillé.')+'</p>'
+ +'<div class="stats"><div><b style="color:var(--ok)">'+cnt("ok")+'</b>rien d\'anormal</div><div><b style="color:var(--coral)">'+cnt("bad")+'</b>m\'inquiète</div><div><b style="color:var(--warn)">'+(cnt("miss")+none)+'</b>pas trouvé ou pas vu</div></div>'
+ +'<ul class="sum">'+[...bad,...L.filter(x=>st.a[x.c.id]!=="bad")].map(row).join('')+'</ul>'
+ +'<div class="grid"><div class="box"><h2>Avant de couper un accès</h2><ul><li>Gardez une trace : nom de l\'appareil ou de la personne, date. Une photo prise avec un autre appareil vaut mieux qu\'une capture d\'écran, qui part dans la galerie.</li><li>Choisissez le moment, et si possible faites-le accompagnée.</li><li>Créez d\'abord une nouvelle adresse e-mail depuis un appareil sûr.</li></ul></div>'
+ +'<div class="box"><h2>À savoir</h2><ul><li>Ce bilan n\'est gardé nulle part. Recopiez-le sur papier si besoin.</li><li>L\'appel au 3919 ne figure pas sur la facture, mais il peut rester dans la liste des appels du téléphone.</li></ul></div></div>'
+ +'<h2 style="margin-top:26px">Être écoutée, être secourue</h2><div class="help"><div><b>3919</b>Gratuit, anonyme, 24 h/24, absent des factures. Pas un service d\'urgence.</div><div><b>Tchat</b>solidaritefemmes.org, du lundi au vendredi, 13 h à 20 h.</div><div><b>114</b>Par SMS, gratuit, 24 h/24, quand vous ne pouvez pas parler.</div><div><b>17 ou 112</b>En cas de danger immédiat.</div></div>'
  +ref(["sp","tchat"])
- +'<div class="nav2"><button class="btn" type="button" data-go="4">Précédent</button><button class="btn main" type="button" id="wipe">Effacer ce bilan</button></div>';
+ +'<div class="nav2"><button class="btn" type="button" data-go="'+(L.length-1)+'">Précédent</button><button class="btn main" type="button" id="wipe">Effacer ce bilan</button></div>';
 }
-function show(){$("view").innerHTML=st.i<0?intro():st.i>4?bilan():step(st.i);$("view").style.animation="none";$("view").offsetHeight;$("view").style.animation="";nav()}
+function cycle(){clearInterval(timer);if(reduce||st.i<0||st.i>=list().length)return;
+ timer=setInterval(()=>{if(!st.auto)return;const c=list()[st.i].c,n=steps(c).length;st.k=(st.k+1)%n;paint()},2800)}
+function paint(){const c=list()[st.i].c,S_=steps(c);$("ph").firstElementChild.outerHTML=screenFor(S_,st.k);
+ document.querySelectorAll("[data-k]").forEach(b=>b.toggleAttribute("aria-current",+b.dataset.k===st.k))}
+function show(){const n=list().length;$("view").innerHTML=st.i===-2?welcome():st.i===-1?prudence():st.i>=n?bilan():check(st.i);
+ $("view").style.animation="none";$("view").offsetHeight;$("view").style.animation="";prog();cycle()}
 $("srcs").innerHTML=keys.map(k=>'<li><a rel="noreferrer" href="'+S[k][1]+'">'+S[k][0]+'</a></li>').join('');
 document.addEventListener("click",e=>{
- const g=e.target.closest("[data-go]"),o=e.target.closest("[data-os]"),b=e.target.closest("[data-br]");
- if(g){st.i=+g.dataset.go;show();scrollTo({top:0})}
- else if(o){st.os=o.dataset.os;show()}
- else if(b){st.br=b.dataset.br;show()}
- else if(e.target.id==="wipe"){st.a={};st.i=-1;show();scrollTo({top:0})}
- else if(e.target.closest("#quit,.quit")){st.a={};st.i=-1;$("view").innerHTML="";$("steps").innerHTML="";document.body.classList.add("gone");document.title="Météo";
+ const t=e.target,g=t.closest("[data-go]"),s=t.closest("[data-start]"),b=t.closest("[data-br]"),k=t.closest("[data-k]"),an=t.closest("[data-a]");
+ if(s){st.os=s.dataset.start;if(st.os==="and"&&st.br==="sam"&&!/Samsung|SM-/i.test(navigator.userAgent))st.br=/Pixel/i.test(navigator.userAgent)?"pix":"sam";st.i=-1;st.k=0;show();scrollTo({top:0})}
+ else if(g){st.i=+g.dataset.go;st.k=0;st.auto=true;show();scrollTo({top:0})}
+ else if(b){st.br=b.dataset.br;st.k=0;show()}
+ else if(k){st.k=+k.dataset.k;st.auto=false;paint()}
+ else if(an){const c=list()[st.i].c;st.a[c.id]=an.dataset.a;document.querySelectorAll("[data-a]").forEach(x=>x.setAttribute("aria-pressed",x===an));
+  setTimeout(()=>{if(list()[st.i]?.c===c){st.i++;st.k=0;st.auto=true;show();scrollTo({top:0})}},450)}
+ else if(t.id==="wipe"){st.a={};st.i=-2;show();scrollTo({top:0})}
+ else if(t.closest("#quit,.quit")){clearInterval(timer);st.a={};st.i=-2;$("view").innerHTML="";document.body.classList.add("gone");document.title="Météo";
   if(window.top===window){e.preventDefault();location.replace($("quit").href)}}
 });
-document.addEventListener("change",e=>{if(e.target.type==="radio"){st.a[e.target.name]=e.target.value;nav()}});
 /* À propos : volets et contact */
 const ap=$("apropos"),volet=v=>{ap.dataset.volet=v;ap.querySelectorAll(".ap-chip").forEach(x=>x.setAttribute("aria-pressed",x.dataset.volet===v));ap.scrollTop=0};
 document.querySelectorAll(".ap-chip").forEach(b=>b.addEventListener("click",()=>volet(b.dataset.volet)));
@@ -486,7 +575,7 @@ ap.querySelector(".mail").addEventListener("click",function(){this.href='mai'+'l
 let esc=0;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(++esc>1)$("quit").click();setTimeout(()=>esc=0,800)}});
 if(/Android/i.test(navigator.userAgent))st.os="and";
-if(/Samsung|SM-/i.test(navigator.userAgent))st.br="sam";else if(/Pixel/i.test(navigator.userAgent))st.br="pix";else if(st.os==="and")st.br="oth";
+if(/Pixel/i.test(navigator.userAgent))st.br="pix";
 show();
 }
 </script>
